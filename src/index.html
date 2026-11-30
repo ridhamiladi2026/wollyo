@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WOLLYO — Opportunities & languages</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="WOLLYO helps you discover scholarships, internships and global careers, and learn the languages to land them."
+    />
+    <meta name="theme-color" content="#f7f8fa" />
+    <script>
+      // Apply the saved theme before first paint (light is the default).
+      try {
+        if (localStorage.getItem('wollyo.theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#05060a';
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>WOLLYO needs JavaScript enabled to run.</noscript>
+  </body>
+</html>

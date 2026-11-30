@@ -1,0 +1,118 @@
+import type { SkillSet } from '../../../../shared/models';
+import { audio, gap, img, match, mc, pic, speaking } from '../build';
+
+/* Spanish skills practice: listening, reading and speaking sets (A1–A2). */
+export const ES_SKILLS: SkillSet[] = [
+  {
+    id: 'es-a1-listen-mercado',
+    language: 'es',
+    level: 'A1',
+    skill: 'listening',
+    title: 'En el mercado',
+    instructions: 'Listen to short recordings. Choose the picture or complete the notes. You can replay each recording.',
+    minutes: 8,
+    questions: [
+      pic('es-sk-l1-1', 'listening', 'What does the woman buy?', img('🍅', 'tomatoes'), [img('🍊', 'oranges'), img('🥔', 'potatoes'), img('🍌', 'bananas')], '“un kilo de tomates”.', { media: audio(['Vendedor', 'Buenos días, ¿qué le pongo?'], ['Mujer', 'Un kilo de tomates, por favor.']) }),
+      gap('es-sk-l1-2', 'Precio: ___ euros', [['4', 'cuatro']], '“Son cuatro euros.”', { prompt: 'Listen and write the price.', skill: 'listening', media: audio(['Vendedor', 'Un kilo de tomates y uno de naranjas: son cuatro euros.']) }),
+      pic('es-sk-l1-3', 'listening', 'Where is the man going?', img('🏥', 'to the hospital'), [img('🏫', 'to school'), img('🏦', 'to the bank'), img('🏟️', 'to the stadium')], '“Voy al hospital.”', { media: audio(['Hombre', 'Perdone, voy al hospital. ¿Está lejos?']) }),
+      gap('es-sk-l1-4', 'Teléfono: ___', [['654 21 37 90', '654213790', '654 213 790', '654-21-37-90']], 'seis, cincuenta y cuatro, veintiuno, treinta y siete, noventa.', { prompt: 'Listen and complete the phone number.', skill: 'listening', media: audio(['Mujer', 'Mi número es el seis, cincuenta y cuatro, veintiuno, treinta y siete, noventa.']) }),
+      mc('es-sk-l1-5', 'listening', 'What time does the market open?', 'At 8 a.m.', ['At 9 a.m.', 'At 7 p.m.', 'At noon'], '“Abrimos a las ocho de la mañana.”', { media: audio(['Vendedor', 'Abrimos a las ocho de la mañana, de lunes a sábado.']) }),
+    ],
+  },
+  {
+    id: 'es-a1-read-piso',
+    language: 'es',
+    level: 'A1',
+    skill: 'reading',
+    title: 'Busco compañero de piso',
+    instructions: 'Read the advert and answer the questions.',
+    minutes: 8,
+    image: img('🏢', 'a block of flats'),
+    text: {
+      title: 'Anuncio',
+      kind: 'text',
+      lines: [
+        { speaker: '', text: 'Hola, me llamo Lucía y busco compañero o compañera de piso en Valencia.' },
+        { speaker: '', text: 'El piso tiene tres habitaciones, una cocina grande y un baño. Está cerca de la playa.' },
+        { speaker: '', text: 'La habitación cuesta 320 euros al mes. No hay animales en casa.' },
+        { speaker: '', text: 'Escríbeme por WhatsApp.' },
+      ],
+    },
+    questions: [
+      mc('es-sk-r1-1', 'reading', 'In which city is the flat?', 'Valencia', ['Madrid', 'Sevilla', 'Barcelona'], '“en Valencia”.'),
+      mc('es-sk-r1-2', 'reading', 'How many bedrooms does the flat have?', '3', ['1', '2', '4'], '“tres habitaciones”.'),
+      pic('es-sk-r1-3', 'reading', 'What is near the flat?', img('🏖️', 'the beach'), [img('⛰️', 'the mountains'), img('🏬', 'a shopping centre'), img('🎓', 'the university')], '“Está cerca de la playa.”'),
+      mc('es-sk-r1-4', 'reading', 'True, false or not given: Pets are allowed in the flat.', 'Not given', ['True', 'False'], 'The advert only says there are no animals now (“No hay animales en casa”); it doesn’t say whether pets are allowed.'),
+      match('es-sk-r1-5', 'Match the words with their meaning.', [['habitación', 'bedroom'], ['cocina', 'kitchen'], ['cerca de', 'near'], ['al mes', 'per month']], 'Words from the advert.'),
+    ],
+  },
+  {
+    id: 'es-a1-speak-me',
+    language: 'es',
+    level: 'A1',
+    skill: 'speaking',
+    title: 'Hablar de ti',
+    instructions: 'Answer each question aloud. Record yourself, listen back and compare with the model answer.',
+    minutes: 6,
+    questions: [
+      speaking('es-sk-s1-1', '¿Cómo te llamas y de dónde eres?', 'Me llamo Sami y soy de Túnez.', ['ser de + país']),
+      speaking('es-sk-s1-2', '¿Qué te gusta hacer los fines de semana?', 'Los fines de semana me gusta jugar al fútbol y salir con mis amigos.', ['me gusta + infinitivo']),
+      speaking('es-sk-s1-3', 'Describe la imagen.', 'En la imagen hay un perro y un niño. Juegan en el parque.', ['Empieza con “En la imagen hay …”'], { media: { image: img('🧒🐕🌳', 'a child playing with a dog in a park') } }),
+    ],
+  },
+  {
+    id: 'es-a2-listen-aeropuerto',
+    language: 'es',
+    level: 'A2',
+    skill: 'listening',
+    title: 'En el aeropuerto',
+    instructions: 'Listen to announcements and a conversation. Answer the questions.',
+    minutes: 10,
+    questions: [
+      gap('es-sk-l2-1', 'El vuelo a Roma sale por la puerta ___.', [['14', 'catorce']], '“puerta catorce”.', { prompt: 'Complete the note.', skill: 'listening', media: audio(['Anuncio', 'Pasajeros del vuelo IB 3240 con destino Roma: embarquen por la puerta catorce.']) }),
+      mc('es-sk-l2-2', 'listening', 'What has happened to the flight to Lisbon?', 'It has been cancelled.', ['It is delayed by one hour.', 'It is boarding now.', 'It changed gate.'], '“ha sido cancelado”.', { media: audio(['Anuncio', 'Lamentamos informar que el vuelo a Lisboa ha sido cancelado por la niebla.']) }),
+      pic('es-sk-l2-3', 'listening', 'What has the woman lost?', img('🧳', 'her suitcase'), [img('👜', 'her handbag'), img('🛂', 'her passport'), img('📱', 'her phone')], '“No encuentro mi maleta.”', { media: audio(['Mujer', 'Perdone, no encuentro mi maleta. Es azul y grande.'], ['Empleado', 'Vale, rellene este formulario, por favor.']) }),
+      gap('es-sk-l2-4', 'Llegada a Bogotá: ___', [['21:45', '21.45', 'las nueve y cuarenta y cinco']], '“a las veintiuna cuarenta y cinco”.', { prompt: 'Write the arrival time in figures.', skill: 'listening', media: audio(['Azafata', 'Llegaremos a Bogotá a las veintiuna cuarenta y cinco, hora local.']) }),
+      mc('es-sk-l2-5', 'listening', 'What does the man want?', 'A window seat', ['An aisle seat', 'Extra luggage', 'A vegetarian meal'], '“un asiento de ventanilla”.', { media: audio(['Hombre', '¿Me puede dar un asiento de ventanilla, por favor?']) }),
+    ],
+  },
+  {
+    id: 'es-a2-read-voluntariado',
+    language: 'es',
+    level: 'A2',
+    skill: 'reading',
+    title: 'Voluntariado en Perú',
+    instructions: 'Read the advert. Complete the summary and answer the questions.',
+    minutes: 10,
+    text: {
+      title: 'Anuncio',
+      kind: 'text',
+      lines: [
+        { speaker: '', text: 'La ONG Manos Unidas busca voluntarios para un proyecto de educación en Cusco (Perú).' },
+        { speaker: '', text: 'Los voluntarios ayudan a los niños con los deberes por la tarde. El proyecto dura tres meses.' },
+        { speaker: '', text: 'Necesitas un nivel B1 de español. La ONG paga el alojamiento con una familia, pero no el vuelo.' },
+        { speaker: '', text: 'Para participar, envía tu solicitud antes del 30 de junio.' },
+      ],
+    },
+    questions: [
+      gap('es-sk-r2-1', 'El proyecto está en ___. Los voluntarios ayudan a los ___. El proyecto dura ___ meses.', [['Cusco', 'Perú'], ['niños'], ['tres', '3']], 'All three are in the advert.', { prompt: 'Complete the summary with words from the advert.', skill: 'reading' }),
+      mc('es-sk-r2-2', 'reading', 'True, false or not given: The NGO pays for the flight.', 'False', ['True', 'Not given'], '“pero no el vuelo”.'),
+      mc('es-sk-r2-3', 'reading', 'True, false or not given: Volunteers live with a family.', 'True', ['False', 'Not given'], '“alojamiento con una familia”.'),
+      mc('es-sk-r2-4', 'reading', 'True, false or not given: Volunteers must be under 30.', 'Not given', ['True', 'False'], 'Age isn’t mentioned.'),
+      mc('es-sk-r2-5', 'reading', 'What Spanish level is needed?', 'B1', ['A1', 'C1', 'None'], '“un nivel B1 de español”.'),
+    ],
+  },
+  {
+    id: 'es-a2-speak-ciudad',
+    language: 'es',
+    level: 'A2',
+    skill: 'speaking',
+    title: 'Mi ciudad',
+    instructions: 'You have 30 seconds to prepare and about 1 minute to speak. Record, listen back, then compare.',
+    minutes: 8,
+    questions: [
+      speaking('es-sk-s2-1', 'Describe tu ciudad. ¿Qué se puede hacer allí?', 'Vivo en Sfax, una ciudad grande en la costa. Se puede pasear por la medina y comer pescado fresco.', ['hay / se puede + infinitivo', 'Usa adjetivos: grande, tranquila, bonita']),
+      speaking('es-sk-s2-2', 'Describe la imagen y di qué deporte prefieres.', 'En la imagen hay unos chicos que juegan al fútbol. Yo prefiero el baloncesto porque es más rápido.', ['Describe y da tu opinión con “porque”'], { media: { image: img('⚽👦👦', 'boys playing football') } }),
+    ],
+  },
+];

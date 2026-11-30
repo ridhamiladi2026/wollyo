@@ -1,0 +1,215 @@
+<!-- Hero -->
+<section class="relative isolate overflow-hidden border-b border-white/[0.06]">
+  <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div
+    class="absolute -top-32 right-0 -z-10 h-[520px] w-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(124_102_255/0.22),transparent)] blur-2xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="container-page grid gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.1fr_1fr] lg:items-center"
+  >
+    <div class="animate-fade-up">
+      <p class="eyebrow">Language learning</p>
+      <h1 class="mt-4 text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+        Learn the language your <span class="text-gradient">next opportunity</span> asks for.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist-300">
+        Structured CEFR courses from A1 to C1, built around real applications: scholarship interviews,
+        internship emails and life in a new city.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a routerLink="/dashboard/learn" class="btn-primary btn-lg">
+          Start for free <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a href="#placement" class="btn-secondary btn-lg">Test your level</a>
+      </div>
+    </div>
+
+    <!-- Progress preview -->
+    <div
+      class="surface relative mx-auto w-full max-w-md p-6"
+      aria-label="Example learner progress"
+      role="img"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs tracking-wide text-mist-500 uppercase">Today’s goal</p>
+          <p class="mt-1 font-display text-lg font-semibold text-white">German · Unit 4</p>
+        </div>
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full bg-ember-400/10 px-3 py-1 text-xs font-semibold text-ember-400"
+        >
+          <app-icon name="flame" [size]="14" /> 12 days
+        </span>
+      </div>
+      <div class="mt-6 flex items-end gap-2" aria-hidden="true">
+        @for (h of [40, 65, 50, 80, 72, 95, 60]; track $index) {
+          <div
+            class="flex-1 rounded-t-md bg-gradient-to-t from-iris-500/40 to-aurora-400/80"
+            [style.height.px]="h"
+          ></div>
+        }
+      </div>
+      <div class="mt-2 flex justify-between text-[11px] text-mist-500" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
+        ><span>Sat</span><span>Sun</span>
+      </div>
+      <div class="mt-6 rounded-xl border border-white/[0.07] bg-ink-900 p-4">
+        <div class="flex justify-between text-sm">
+          <span class="text-mist-300">A2 → B1</span
+          ><span class="font-semibold text-white">64%</span>
+        </div>
+        <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+          <div
+            class="h-full w-[64%] rounded-full bg-gradient-to-r from-aurora-400 to-iris-400"
+          ></div>
+        </div>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-mist-500">Illustrative preview</p>
+    </div>
+  </div>
+</section>
+
+<!-- Languages -->
+<section class="container-page py-24" aria-labelledby="langs-heading">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <app-section-heading
+      id="langs-heading"
+      eyebrow="Choose a language"
+      heading="Six languages, one profile"
+      description="Each course is mapped to the CEFR scale used by universities and employers."
+    />
+    @if (service.usingSampleData) {
+      <app-sample-data-notice text="Sample catalogue" />
+    }
+  </div>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="skeleton h-44 rounded-2xl"></div>
+        }
+      </div>
+    }
+    @case ('error') {
+      <div class="mt-12">
+        <app-error-state
+          heading="Languages didn’t load"
+          message="Please try again in a moment."
+          (retry)="load()"
+        />
+      </div>
+    }
+    @default {
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (lang of languages(); track lang.code) {
+          <li class="surface-interactive flex flex-col p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <app-flag [language]="lang.code" [width]="36" />
+                <div>
+                  <p class="font-display text-2xl font-semibold text-white" [attr.lang]="lang.code">
+                    {{ lang.nativeName }}
+                  </p>
+                  <p class="text-sm text-mist-500">{{ lang.name }}</p>
+                </div>
+              </div>
+              <span class="chip">
+                {{ lang.levelsAvailable[0] }}–{{
+                  lang.levelsAvailable[lang.levelsAvailable.length - 1]
+                }}
+              </span>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-mist-300">{{ lang.pitch }}</p>
+            <div
+              class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm font-semibold"
+            >
+              <a
+                routerLink="/languages"
+                [queryParams]="{ test: lang.code }"
+                fragment="placement"
+                class="inline-flex items-center gap-1.5 text-aurora-300 transition-all hover:gap-2.5"
+              >
+                Test my level <app-icon name="arrow-right" [size]="14" />
+              </a>
+              <a
+                routerLink="/opportunities"
+                [queryParams]="{ lang: lang.name }"
+                class="text-mist-400 hover:text-white"
+              >
+                Opportunities
+              </a>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>
+
+<!-- CEFR path -->
+<section class="relative py-24" aria-labelledby="cefr-heading">
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-ink-900/60 to-transparent"
+    aria-hidden="true"
+  ></div>
+  <div class="container-page">
+    <app-section-heading
+      id="cefr-heading"
+      align="center"
+      eyebrow="Your path"
+      heading="From first words to fluent"
+      description="Know exactly where you stand against the level each opportunity requires."
+    />
+    <ol class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      @for (item of levels; track item.level; let i = $index) {
+        <li
+          class="rounded-2xl border p-5"
+          [class]="
+            item.level === 'B2'
+              ? 'border-aurora-400/40 bg-aurora-400/[0.07]'
+              : 'border-white/[0.07] bg-ink-850/80'
+          "
+        >
+          <p
+            class="font-display text-3xl font-semibold"
+            [class]="item.level === 'B2' ? 'text-aurora-300' : 'text-white'"
+          >
+            {{ item.level }}
+          </p>
+          <div class="mt-3 h-1 rounded-full bg-white/10" aria-hidden="true">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-aurora-400 to-iris-400"
+              [style.width.%]="((i + 1) / 6) * 100"
+            ></div>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-mist-400">{{ item.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- Features + quiz -->
+<section id="placement" class="container-page scroll-mt-24 py-24" aria-labelledby="quiz-heading">
+  <app-section-heading
+    id="quiz-heading"
+    align="center"
+    eyebrow="Level test"
+    heading="Find your exact level"
+    description="Take the full 20-minute CEFR test (grammar, vocabulary, reading, listening and writing) or a 5-minute quick check. Your level from A1 to C2, with a full answer review. No account needed."
+  />
+  <div class="mx-auto mt-12 max-w-4xl">
+    <app-level-test [languages]="languages()" [initialLanguage]="test()" />
+  </div>
+  <ul class="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    @for (f of features; track f.title) {
+      <li>
+        <app-icon [name]="f.icon" [size]="22" class="text-iris-300" />
+        <p class="mt-3 font-display font-semibold text-white">{{ f.title }}</p>
+        <p class="mt-1 text-sm text-mist-400">{{ f.text }}</p>
+      </li>
+    }
+  </ul>
+</section>

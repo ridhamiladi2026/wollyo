@@ -1,0 +1,560 @@
+<header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">CV builder</h1>
+    <p class="mt-1 text-mist-400">
+      Build an ATS-friendly CV with a live preview.
+      <span class="text-xs text-mist-500" aria-live="polite">{{
+        saved() ? 'All changes saved' : 'Saving…'
+      }}</span>
+    </p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="btn-ghost btn-sm" (click)="resetCv()">Clear</button>
+    <button type="button" class="btn-primary" (click)="downloadPdf()">
+      <app-icon name="file-text" [size]="16" /> Download PDF
+    </button>
+  </div>
+</header>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" [formGroup]="form">
+  <!-- ─────────── Editor ─────────── -->
+  <div class="min-w-0 space-y-4">
+    <!-- Design -->
+    <section class="surface p-5" aria-labelledby="design-h">
+      <h2 id="design-h" class="font-sans text-sm font-semibold">Design</h2>
+      <div class="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Template">
+        @for (t of templates; track t.id) {
+          <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="form.controls.template.value === t.id"
+            class="rounded-xl border px-3 py-2.5 text-sm font-medium transition"
+            [class]="
+              form.controls.template.value === t.id
+                ? 'border-aurora-400/70 bg-aurora-400/10 text-white'
+                : 'border-white/10 text-mist-300 hover:border-white/25'
+            "
+            (click)="setTemplate(t.id)"
+          >
+            {{ t.label }}
+          </button>
+        }
+      </div>
+      <div class="mt-4 flex items-center gap-2" role="radiogroup" aria-label="Accent colour">
+        <span class="mr-1 text-xs text-mist-500">Accent</span>
+        @for (c of accents; track c) {
+          <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="form.controls.accent.value === c"
+            [attr.aria-label]="'Accent ' + c"
+            class="size-7 rounded-full ring-offset-2 ring-offset-ink-850 transition"
+            [class.ring-2]="form.controls.accent.value === c"
+            [class.ring-white]="form.controls.accent.value === c"
+            [style.background]="c"
+            (click)="setAccent(c)"
+          ></button>
+        }
+      </div>
+    </section>
+
+    <!-- ATS checklist -->
+    <section class="surface p-5" aria-labelledby="ats-h">
+      <div class="flex items-center justify-between">
+        <h2 id="ats-h" class="font-sans text-sm font-semibold">CV strength</h2>
+        <span
+          class="rounded-full px-2.5 py-1 text-xs font-bold"
+          [class]="
+            ats().score >= 75
+              ? 'bg-aurora-400/15 text-aurora-300'
+              : ats().score >= 50
+                ? 'bg-ember-400/15 text-ember-400'
+                : 'bg-rose-400/15 text-rose-400'
+          "
+          >{{ ats().score }}%</span
+        >
+      </div>
+      <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+        <div
+          class="h-full rounded-full bg-gradient-to-r from-aurora-400 to-iris-400 transition-all"
+          [style.width.%]="ats().score"
+        ></div>
+      </div>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        @for (c of ats().checks; track c.id) {
+          <li class="flex gap-2 text-xs" [title]="c.tip">
+            <span
+              class="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full"
+              [class]="c.ok ? 'bg-aurora-400 text-on-accent' : 'border border-white/20'"
+            >
+              @if (c.ok) {
+                <app-icon name="check" [size]="10" [strokeWidth]="3" />
+              }
+            </span>
+            <span [class.text-mist-300]="c.ok" [class.text-mist-400]="!c.ok">
+              {{ c.label }}
+              @if (!c.ok) {
+                <span class="block text-mist-500">{{ c.tip }}</span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- Basics -->
+    <details class="surface group" open>
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Personal details
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="grid gap-4 px-5 pb-5 sm:grid-cols-2" formGroupName="basics">
+        <div class="flex items-center gap-4 sm:col-span-2">
+          @if (form.controls.photo.value) {
+            <img
+              [src]="form.controls.photo.value"
+              alt="Your photo"
+              class="size-16 rounded-full object-cover"
+            />
+          } @else {
+            <span
+              class="grid size-16 place-items-center rounded-full border border-dashed border-white/20 text-mist-500"
+              ><app-icon name="user" [size]="22"
+            /></span>
+          }
+          <div class="flex flex-wrap gap-2">
+            <label
+              class="btn-secondary btn-sm cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-aurora-400"
+            >
+              {{ form.controls.photo.value ? 'Change photo' : 'Add photo (optional)' }}
+              <input type="file" accept="image/*" class="sr-only" (change)="onPhoto($event)" />
+            </label>
+            @if (form.controls.photo.value) {
+              <button type="button" class="btn-ghost btn-sm" (click)="removePhoto()">Remove</button>
+            }
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="cv-name">Full name</label
+          ><input id="cv-name" class="field-input" formControlName="fullName" autocomplete="name" />
+        </div>
+        <div>
+          <label class="field-label" for="cv-title">Target job title</label
+          ><input
+            id="cv-title"
+            class="field-input"
+            formControlName="title"
+            placeholder="e.g. Data Analyst Intern"
+          />
+        </div>
+        <div>
+          <label class="field-label" for="cv-email">Email</label>
+          <input
+            id="cv-email"
+            type="email"
+            class="field-input"
+            formControlName="email"
+            autocomplete="email"
+            [attr.aria-invalid]="form.controls.basics.controls.email.invalid"
+          />
+          @if (form.controls.basics.controls.email.invalid) {
+            <p class="field-error">Enter a valid email.</p>
+          }
+        </div>
+        <div>
+          <label class="field-label" for="cv-phone">Phone</label
+          ><input id="cv-phone" class="field-input" formControlName="phone" autocomplete="tel" />
+        </div>
+        <div>
+          <label class="field-label" for="cv-loc">City, country</label
+          ><input id="cv-loc" class="field-input" formControlName="location" />
+        </div>
+        <div>
+          <label class="field-label" for="cv-web">Website or LinkedIn</label
+          ><input id="cv-web" class="field-input" formControlName="website" />
+        </div>
+      </div>
+    </details>
+
+    <!-- Summary -->
+    <details class="surface group" open>
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Profile summary
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="px-5 pb-5">
+        <textarea
+          class="field-input"
+          rows="4"
+          formControlName="summary"
+          aria-label="Profile summary"
+          placeholder="2–4 sentences: who you are, your strengths and the role you’re aiming for."
+        ></textarea>
+        <p class="field-hint">
+          {{ form.controls.summary.value.length }} / 900 · aim for 120–700 characters
+        </p>
+      </div>
+    </details>
+
+    <!-- Experience -->
+    <details class="surface group" open formArrayName="experience">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Experience ({{ list('experience').length }})
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="space-y-4 px-5 pb-5">
+        @for (g of list('experience').controls; track g; let i = $index) {
+          <fieldset class="rounded-2xl border border-white/10 p-4" [formGroupName]="i">
+            <legend class="sr-only">Experience {{ i + 1 }}</legend>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input
+                class="field-input"
+                formControlName="role"
+                placeholder="Role"
+                aria-label="Role"
+              />
+              <input
+                class="field-input"
+                formControlName="company"
+                placeholder="Organisation"
+                aria-label="Organisation"
+              />
+              <input
+                class="field-input"
+                formControlName="location"
+                placeholder="City"
+                aria-label="City"
+              />
+              <div class="grid grid-cols-2 gap-2">
+                <input
+                  class="field-input"
+                  formControlName="start"
+                  placeholder="Start (e.g. 06/2025)"
+                  aria-label="Start date"
+                />
+                <input
+                  class="field-input"
+                  formControlName="end"
+                  placeholder="End or Present"
+                  aria-label="End date"
+                />
+              </div>
+              <textarea
+                class="field-input sm:col-span-2"
+                rows="3"
+                formControlName="bullets"
+                aria-label="Achievements"
+                placeholder="One achievement per line. Start with a verb and add numbers."
+              ></textarea>
+            </div>
+            <div class="mt-2 flex justify-end gap-1">
+              <button
+                type="button"
+                class="btn-ghost btn-sm"
+                [disabled]="i === 0"
+                (click)="move('experience', i, -1)"
+                aria-label="Move up"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                class="btn-ghost btn-sm"
+                [disabled]="i === list('experience').length - 1"
+                (click)="move('experience', i, 1)"
+                aria-label="Move down"
+              >
+                ↓
+              </button>
+              <button
+                type="button"
+                class="btn-ghost btn-sm text-rose-400"
+                (click)="remove('experience', i)"
+              >
+                Remove
+              </button>
+            </div>
+          </fieldset>
+        }
+        <button type="button" class="btn-secondary btn-sm" (click)="add('experience')">
+          + Add experience
+        </button>
+      </div>
+    </details>
+
+    <!-- Education -->
+    <details class="surface group" formArrayName="education" [open]="list('education').length > 0">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Education ({{ list('education').length }})
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="space-y-4 px-5 pb-5">
+        @for (g of list('education').controls; track g; let i = $index) {
+          <fieldset class="rounded-2xl border border-white/10 p-4" [formGroupName]="i">
+            <legend class="sr-only">Education {{ i + 1 }}</legend>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input
+                class="field-input"
+                formControlName="degree"
+                placeholder="Degree"
+                aria-label="Degree"
+              />
+              <input
+                class="field-input"
+                formControlName="school"
+                placeholder="School or university"
+                aria-label="School"
+              />
+              <input
+                class="field-input"
+                formControlName="location"
+                placeholder="City"
+                aria-label="City"
+              />
+              <div class="grid grid-cols-2 gap-2">
+                <input
+                  class="field-input"
+                  formControlName="start"
+                  placeholder="Start"
+                  aria-label="Start date"
+                />
+                <input
+                  class="field-input"
+                  formControlName="end"
+                  placeholder="End"
+                  aria-label="End date"
+                />
+              </div>
+              <input
+                class="field-input sm:col-span-2"
+                formControlName="details"
+                placeholder="Honours, thesis, relevant courses (optional)"
+                aria-label="Details"
+              />
+            </div>
+            <div class="mt-2 flex justify-end gap-1">
+              <button
+                type="button"
+                class="btn-ghost btn-sm"
+                [disabled]="i === 0"
+                (click)="move('education', i, -1)"
+                aria-label="Move up"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                class="btn-ghost btn-sm"
+                [disabled]="i === list('education').length - 1"
+                (click)="move('education', i, 1)"
+                aria-label="Move down"
+              >
+                ↓
+              </button>
+              <button
+                type="button"
+                class="btn-ghost btn-sm text-rose-400"
+                (click)="remove('education', i)"
+              >
+                Remove
+              </button>
+            </div>
+          </fieldset>
+        }
+        <button type="button" class="btn-secondary btn-sm" (click)="add('education')">
+          + Add education
+        </button>
+      </div>
+    </details>
+
+    <!-- Skills -->
+    <details class="surface group" open>
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Skills <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="px-5 pb-5">
+        <input
+          class="field-input"
+          formControlName="skills"
+          aria-label="Skills, separated by commas"
+          placeholder="Python, SQL, Figma, Project management…"
+        />
+        <p class="field-hint">Separate skills with commas. Use the words recruiters search for.</p>
+      </div>
+    </details>
+
+    <!-- Languages -->
+    <details class="surface group" open formArrayName="languages">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Languages ({{ list('languages').length }})
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="space-y-3 px-5 pb-5">
+        @if (testedLanguages().length) {
+          <button
+            type="button"
+            class="btn-secondary btn-sm w-full"
+            (click)="importTestedLanguages()"
+          >
+            <app-icon name="target" [size]="14" /> Use my level-test results ({{
+              testedLanguages().length
+            }})
+          </button>
+        }
+        @for (g of list('languages').controls; track g; let i = $index) {
+          <div class="flex gap-2" [formGroupName]="i">
+            <input
+              class="field-input"
+              formControlName="name"
+              placeholder="Language"
+              aria-label="Language"
+            />
+            <select class="field-input w-32" formControlName="level" aria-label="Level">
+              @for (l of levels; track l) {
+                <option [value]="l">{{ l }}</option>
+              }
+            </select>
+            <button
+              type="button"
+              class="btn-ghost btn-sm text-rose-400"
+              (click)="remove('languages', i)"
+              aria-label="Remove language"
+            >
+              ✕
+            </button>
+          </div>
+        }
+        <button type="button" class="btn-secondary btn-sm" (click)="add('languages')">
+          + Add language
+        </button>
+      </div>
+    </details>
+
+    <!-- Projects -->
+    <details class="surface group" formArrayName="projects" [open]="list('projects').length > 0">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Projects ({{ list('projects').length }})
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="space-y-4 px-5 pb-5">
+        @for (g of list('projects').controls; track g; let i = $index) {
+          <fieldset class="rounded-2xl border border-white/10 p-4" [formGroupName]="i">
+            <legend class="sr-only">Project {{ i + 1 }}</legend>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input
+                class="field-input"
+                formControlName="name"
+                placeholder="Project name"
+                aria-label="Project name"
+              />
+              <input
+                class="field-input"
+                formControlName="link"
+                placeholder="Link (optional)"
+                aria-label="Link"
+              />
+              <textarea
+                class="field-input sm:col-span-2"
+                rows="2"
+                formControlName="description"
+                placeholder="What you built and the result"
+                aria-label="Description"
+              ></textarea>
+            </div>
+            <div class="mt-2 flex justify-end">
+              <button
+                type="button"
+                class="btn-ghost btn-sm text-rose-400"
+                (click)="remove('projects', i)"
+              >
+                Remove
+              </button>
+            </div>
+          </fieldset>
+        }
+        <button type="button" class="btn-secondary btn-sm" (click)="add('projects')">
+          + Add project
+        </button>
+      </div>
+    </details>
+
+    <!-- Certifications -->
+    <details
+      class="surface group"
+      formArrayName="certifications"
+      [open]="list('certifications').length > 0"
+    >
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between p-5 font-sans text-sm font-semibold"
+      >
+        Certifications ({{ list('certifications').length }})
+        <app-icon name="chevron-down" [size]="16" class="transition group-open:rotate-180" />
+      </summary>
+      <div class="space-y-3 px-5 pb-5">
+        @for (g of list('certifications').controls; track g; let i = $index) {
+          <div class="grid grid-cols-[1fr_1fr_5rem_auto] gap-2" [formGroupName]="i">
+            <input
+              class="field-input"
+              formControlName="name"
+              placeholder="Certificate"
+              aria-label="Certificate"
+            />
+            <input
+              class="field-input"
+              formControlName="issuer"
+              placeholder="Issuer"
+              aria-label="Issuer"
+            />
+            <input
+              class="field-input"
+              formControlName="year"
+              placeholder="Year"
+              aria-label="Year"
+            />
+            <button
+              type="button"
+              class="btn-ghost btn-sm text-rose-400"
+              (click)="remove('certifications', i)"
+              aria-label="Remove certificate"
+            >
+              ✕
+            </button>
+          </div>
+        }
+        <button type="button" class="btn-secondary btn-sm" (click)="add('certifications')">
+          + Add certification
+        </button>
+      </div>
+    </details>
+  </div>
+
+  <!-- ─────────── Live preview ─────────── -->
+  <div class="min-w-0">
+    <div class="xl:sticky xl:top-24">
+      <p class="mb-2 text-xs text-mist-500">Live preview · A4</p>
+      <div
+        #previewBox
+        class="w-full overflow-hidden rounded-xl shadow-[0_20px_60px_-24px_rgb(0_0_0/0.45)] ring-1 ring-black/10"
+        [style.height.px]="1123 * scale()"
+      >
+        <div class="print-root origin-top-left" [style.transform]="'scale(' + scale() + ')'">
+          <app-cv-preview [cv]="draft()" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

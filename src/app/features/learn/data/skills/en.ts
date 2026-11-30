@@ -1,0 +1,118 @@
+import type { SkillSet } from '../../../../shared/models';
+import { audio, gap, img, match, mc, pic, speaking } from '../build';
+
+/* English skills practice: listening, reading and speaking sets (A1–A2). */
+export const EN_SKILLS: SkillSet[] = [
+  {
+    id: 'en-a1-listen-shop',
+    language: 'en',
+    level: 'A1',
+    skill: 'listening',
+    title: 'At the shop',
+    instructions: 'Listen to short recordings. Choose the picture or complete the notes. You can replay each recording.',
+    minutes: 8,
+    questions: [
+      pic('en-sk-l1-1', 'listening', 'What does the man buy?', img('🥛', 'milk'), [img('🧃', 'juice'), img('🥚', 'eggs'), img('🧀', 'cheese')], '“A bottle of milk, please.”', { media: audio(['Assistant', 'Hello, can I help you?'], ['Man', 'Yes, a bottle of milk, please.']) }),
+      gap('en-sk-l1-2', 'Price: £___', [['1.50', '1,50']], '“That’s one pound fifty.”', { prompt: 'Listen and write the price.', skill: 'listening', media: audio(['Assistant', 'That’s one pound fifty, please.']) }),
+      gap('en-sk-l1-3', 'Name: Sarah ___', [['Wilson']], 'She spells it: W-I-L-S-O-N.', { prompt: 'Listen and write the surname.', skill: 'listening', media: audio(['Woman', 'My name’s Sarah Wilson. That’s W, I, L, S, O, N.']) }),
+      pic('en-sk-l1-4', 'listening', 'What is the girl’s favourite animal?', img('🐱', 'a cat'), [img('🐶', 'a dog'), img('🐴', 'a horse'), img('🐰', 'a rabbit')], '“I love cats.”', { media: audio(['Girl', 'I don’t like dogs, but I love cats!']) }),
+      mc('en-sk-l1-5', 'listening', 'When is the doctor’s appointment?', 'Tuesday at 10:30', ['Thursday at 10:30', 'Tuesday at 2:30', 'Today'], '“on Tuesday at half past ten”.', { media: audio(['Receptionist', 'Your appointment is on Tuesday at half past ten.']) }),
+    ],
+  },
+  {
+    id: 'en-a1-read-notice',
+    language: 'en',
+    level: 'A1',
+    skill: 'reading',
+    title: 'Sports centre notice',
+    instructions: 'Read the notice and answer the questions.',
+    minutes: 8,
+    image: img('🏊', 'a swimming pool'),
+    text: {
+      title: 'Notice',
+      kind: 'text',
+      lines: [
+        { speaker: '', text: 'Welcome to Riverside Sports Centre!' },
+        { speaker: '', text: 'The swimming pool is open from 7 a.m. to 9 p.m. every day. Swimming lessons for children are on Saturday mornings.' },
+        { speaker: '', text: 'The gym is closed on Sundays. Please bring a towel and a lock for your locker.' },
+        { speaker: '', text: 'Students pay £3 with a student card.' },
+      ],
+    },
+    questions: [
+      mc('en-sk-r1-1', 'reading', 'When does the pool close?', 'At 9 p.m.', ['At 7 p.m.', 'At 7 a.m.', 'At noon'], '“from 7 a.m. to 9 p.m.”.'),
+      mc('en-sk-r1-2', 'reading', 'When are the children’s lessons?', 'On Saturday mornings', ['On Sunday mornings', 'Every evening', 'On Saturday afternoons'], '“on Saturday mornings”.'),
+      pic('en-sk-r1-3', 'reading', 'What should you bring?', img('🧺', 'a towel and a lock'), [img('🩳', 'shorts'), img('🥤', 'a drink'), img('📄', 'a photo ID')], '“bring a towel and a lock”.'),
+      mc('en-sk-r1-4', 'reading', 'True, false or not given: The gym is open on Sundays.', 'False', ['True', 'Not given'], '“The gym is closed on Sundays.”'),
+      match('en-sk-r1-5', 'Match the words with their meaning in French.', [['towel', 'serviette'], ['lock', 'cadenas'], ['lessons', 'cours'], ['closed', 'fermé']], 'Words from the notice.'),
+    ],
+  },
+  {
+    id: 'en-a1-speak-me',
+    language: 'en',
+    level: 'A1',
+    skill: 'speaking',
+    title: 'Talking about you',
+    instructions: 'Answer each question aloud. Record yourself, listen back and compare with the model answer.',
+    minutes: 6,
+    questions: [
+      speaking('en-sk-s1-1', 'What’s your name and where are you from?', 'My name’s Sami and I’m from Tunisia.', ['I’m from + country']),
+      speaking('en-sk-s1-2', 'What do you do in your free time?', 'In my free time I play football and I watch films.', ['Present simple: I play, I watch']),
+      speaking('en-sk-s1-3', 'Describe the picture.', 'In the picture there are two people. They are cooking in the kitchen.', ['Start with “In the picture there is / there are …”', 'Use the present continuous: they are …ing'], { media: { image: img('👩‍🍳🍲👨‍🍳', 'two people cooking in a kitchen') } }),
+    ],
+  },
+  {
+    id: 'en-a2-listen-travel',
+    language: 'en',
+    level: 'A2',
+    skill: 'listening',
+    title: 'Travel announcements',
+    instructions: 'Listen to announcements and a conversation. Answer the questions.',
+    minutes: 10,
+    questions: [
+      gap('en-sk-l2-1', 'The train to Edinburgh leaves from platform ___.', [['9', 'nine']], 'The platform changed to 9.', { prompt: 'Complete the note.', skill: 'listening', media: audio(['Announcement', 'The 10:15 train to Edinburgh will now depart from platform nine, not platform four.']) }),
+      mc('en-sk-l2-2', 'listening', 'Why is the flight delayed?', 'Bad weather', ['A technical problem', 'A strike', 'A late passenger'], '“due to bad weather”.', { media: audio(['Announcement', 'Flight BA 204 to Dublin is delayed by forty minutes due to bad weather.']) }),
+      pic('en-sk-l2-3', 'listening', 'How does the woman get to the city centre?', img('🚆', 'by train'), [img('🚌', 'by bus'), img('🚕', 'by taxi'), img('🚗', 'by car')], 'The bus takes too long, so she takes the train.', { media: audio(['Woman', 'Is the bus to the centre quick?'], ['Man', 'Not really, it takes an hour. The train is twenty minutes.'], ['Woman', 'Then I’ll take the train.']) }),
+      gap('en-sk-l2-4', 'Check-in closes at ___.', [['6:40', '6.40', '06:40']], '“at twenty to seven”.', { prompt: 'Write the time in figures.', skill: 'listening', media: audio(['Agent', 'Please note that check-in closes at twenty to seven.']) }),
+      mc('en-sk-l2-5', 'listening', 'What does the man book?', 'A double room for two nights', ['A single room for two nights', 'A double room for one night', 'A table for two'], '“a double room for two nights”.', { media: audio(['Man', 'I’d like to book a double room for two nights, please.']) }),
+    ],
+  },
+  {
+    id: 'en-a2-read-job',
+    language: 'en',
+    level: 'A2',
+    skill: 'reading',
+    title: 'Summer job advert',
+    instructions: 'Read the job advert. Complete the summary and answer the questions.',
+    minutes: 10,
+    text: {
+      title: 'Advert',
+      kind: 'text',
+      lines: [
+        { speaker: '', text: 'Sunny Days Summer Camp (Brighton) is looking for activity leaders for July and August.' },
+        { speaker: '', text: 'You should be friendly, speak good English and enjoy working with children aged 8 to 14.' },
+        { speaker: '', text: 'You work five days a week and get free meals. Training is given in the first week.' },
+        { speaker: '', text: 'Send your CV and a short email by 20 May.' },
+      ],
+    },
+    questions: [
+      gap('en-sk-r2-1', 'The camp is in ___. It needs activity ___. The children are between 8 and ___ years old.', [['Brighton'], ['leaders'], ['14', 'fourteen']], 'All three are in the advert.', { prompt: 'Complete the summary with words from the advert.', skill: 'reading' }),
+      mc('en-sk-r2-2', 'reading', 'True, false or not given: Meals are free.', 'True', ['False', 'Not given'], '“get free meals”.'),
+      mc('en-sk-r2-3', 'reading', 'True, false or not given: You need experience.', 'Not given', ['True', 'False'], 'Experience isn’t mentioned; training is given.'),
+      mc('en-sk-r2-4', 'reading', 'True, false or not given: You work every day.', 'False', ['True', 'Not given'], '“five days a week”.'),
+      mc('en-sk-r2-5', 'reading', 'What is the deadline?', '20 May', ['20 July', 'The end of August', 'There is no deadline'], '“by 20 May”.'),
+    ],
+  },
+  {
+    id: 'en-a2-speak-trip',
+    language: 'en',
+    level: 'A2',
+    skill: 'speaking',
+    title: 'A trip you remember',
+    instructions: 'You have 30 seconds to prepare and about 1 minute to speak. Record, listen back, then compare.',
+    minutes: 8,
+    questions: [
+      speaking('en-sk-s2-1', 'Tell me about a trip you remember. Where did you go and what did you do?', 'Last summer I went to Tabarka with my cousins. We swam every day and we visited the old fort.', ['Past simple: went, swam, visited', 'Time words: first, then, in the evening']),
+      speaking('en-sk-s2-2', 'Describe the picture and say if you like this kind of weather.', 'In the picture it’s snowing and there are mountains. I don’t really like cold weather because I prefer the sea.', ['Describe, then give your opinion with “because”'], { media: { image: img('🏔️❄️', 'snowy mountains') } }),
+    ],
+  },
+];

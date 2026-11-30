@@ -1,0 +1,261 @@
+@switch (lookup().status) {
+  @case ('not-found') {
+    <div class="container-page py-24">
+      <app-empty-state
+        icon="compass"
+        heading="This opportunity isn’t available"
+        message="It may have closed or been removed. Browse similar opportunities instead."
+      >
+        <a routerLink="/opportunities" class="btn-primary">Browse opportunities</a>
+      </app-empty-state>
+    </div>
+  }
+  @case ('error') {
+    <div class="container-page py-24">
+      <app-empty-state
+        icon="alert"
+        heading="We couldn’t load this opportunity"
+        message="Please check your connection and try again."
+      >
+        <a routerLink="/opportunities" class="btn-secondary">Back to opportunities</a>
+      </app-empty-state>
+    </div>
+  }
+}
+
+@if (opportunity(); as o) {
+  @let deadline = o.deadline | deadline;
+  <article>
+    <!-- Header -->
+    <header class="relative isolate overflow-hidden border-b border-white/[0.06]">
+      <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+      <div
+        class="absolute -top-40 left-1/3 -z-10 h-96 w-[700px] rounded-full bg-[radial-gradient(closest-side,rgb(94_233_192/0.12),transparent)]"
+        aria-hidden="true"
+      ></div>
+      <div class="container-page pt-10 pb-12 sm:pt-14">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-mist-400">
+            <li>
+              <a
+                routerLink="/opportunities"
+                class="inline-flex items-center gap-1.5 hover:text-white"
+              >
+                <app-icon name="arrow-left" [size]="14" /> Opportunities</a
+              >
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="truncate text-mist-300">{{ o.title }}</li>
+          </ol>
+        </nav>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          @if (typeMeta(); as meta) {
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset {{
+                meta.accent
+              }}"
+            >
+              <app-icon [name]="meta.icon" [size]="14" /> {{ meta.label }}
+            </span>
+          }
+          @if (o.featured) {
+            <span class="chip border-iris-400/30 text-iris-300"
+              ><app-icon name="star" [size]="12" /> Featured</span
+            >
+          }
+          @if (usingSampleData) {
+            <app-sample-data-notice text="Sample listing — fictional organisation" />
+          }
+        </div>
+
+        <h1 class="mt-5 max-w-4xl text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">
+          {{ o.title }}
+        </h1>
+        <p class="mt-3 text-lg text-mist-300">{{ o.organization }}</p>
+
+        <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          @for (fact of facts(); track fact.label) {
+            <div
+              class="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-ink-900/60 p-4"
+            >
+              <app-icon [name]="fact.icon" [size]="18" class="mt-0.5 text-aurora-300" />
+              <div>
+                <dt class="text-xs tracking-wide text-mist-500 uppercase">{{ fact.label }}</dt>
+                <dd class="mt-1 text-sm font-medium text-white">{{ fact.value }}</dd>
+              </div>
+            </div>
+          }
+        </dl>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="container-page grid gap-10 py-14 lg:grid-cols-[1fr_360px]">
+      <div class="min-w-0 space-y-12">
+        <section aria-labelledby="about-heading">
+          <h2 id="about-heading" class="text-xl font-semibold">About this opportunity</h2>
+          <div class="mt-4 space-y-4 text-base leading-relaxed text-mist-300">
+            @for (p of o.description; track $index) {
+              <p>{{ p }}</p>
+            }
+          </div>
+          @if (o.tags.length) {
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tags">
+              @for (tag of o.tags; track tag) {
+                <li class="chip">{{ tag }}</li>
+              }
+            </ul>
+          }
+        </section>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <section class="surface p-6" aria-labelledby="benefits-heading">
+            <h2 id="benefits-heading" class="flex items-center gap-2 text-lg font-semibold">
+              <app-icon name="sparkles" [size]="18" class="text-aurora-300" /> What you get
+            </h2>
+            <ul class="mt-4 space-y-3">
+              @for (b of o.benefits; track b) {
+                <li class="flex gap-3 text-sm text-mist-300">
+                  <app-icon name="check" [size]="16" class="mt-0.5 text-aurora-400" /> {{ b }}
+                </li>
+              }
+            </ul>
+          </section>
+          <section class="surface p-6" aria-labelledby="eligibility-heading">
+            <h2 id="eligibility-heading" class="flex items-center gap-2 text-lg font-semibold">
+              <app-icon name="shield" [size]="18" class="text-iris-300" /> Eligibility
+            </h2>
+            <ul class="mt-4 space-y-3">
+              @for (e of o.eligibility; track e) {
+                <li class="flex gap-3 text-sm text-mist-300">
+                  <span
+                    class="mt-2 size-1.5 shrink-0 rounded-full bg-iris-400"
+                    aria-hidden="true"
+                  ></span>
+                  {{ e }}
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+
+        <section aria-labelledby="apply-heading">
+          <h2 id="apply-heading" class="text-xl font-semibold">How to apply</h2>
+          <ol class="mt-6 space-y-4">
+            @for (step of o.howToApply; track $index; let i = $index) {
+              <li class="flex items-start gap-4">
+                <span
+                  class="grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-double border-white/25 font-display text-sm font-semibold text-white"
+                >
+                  {{ i + 1 }}
+                </span>
+                <p class="pt-1.5 text-mist-300">{{ step }}</p>
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start" aria-label="Apply">
+        <div class="surface p-6">
+          <p class="text-xs tracking-wide text-mist-500 uppercase">Deadline</p>
+          <p
+            class="mt-1 font-display text-2xl font-semibold"
+            [class.text-ember-400]="deadline.tone === 'soon'"
+            [class.text-white]="deadline.tone !== 'soon'"
+          >
+            {{ deadline.label }}
+          </p>
+          @if (o.deadline && deadline.tone !== 'open') {
+            <p class="mt-1 text-sm text-mist-400">{{ o.deadline | longDate }}</p>
+          }
+
+          <div class="mt-6 flex flex-col gap-3">
+            @if (o.applicationUrl && deadline.tone !== 'closed') {
+              <a
+                [href]="o.applicationUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-lg"
+              >
+                Apply on official site <app-icon name="external" [size]="16" />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            }
+            <div class="grid grid-cols-2 gap-3">
+              <app-save-button
+                variant="full"
+                [opportunityId]="o.id"
+                [title]="o.title"
+                class="[&>button]:w-full"
+              />
+              <button type="button" class="btn-secondary w-full" (click)="share()">
+                <app-icon name="share" [size]="16" /> Share
+              </button>
+            </div>
+          </div>
+          <p class="mt-5 text-xs leading-relaxed text-mist-500">
+            Always confirm details on the organiser’s official website. WOLLYO never charges
+            application fees.
+          </p>
+        </div>
+
+        <nav class="surface p-6" aria-label="Get ready to apply">
+          <p class="flex items-center gap-2 text-sm font-semibold text-white">
+            <app-icon name="target" [size]="18" class="text-aurora-300" /> Get ready to apply
+          </p>
+          <ul class="mt-3 space-y-1">
+            @for (t of tools; track t.path) {
+              <li>
+                <a
+                  [routerLink]="t.path"
+                  [queryParams]="{ o: o.slug }"
+                  class="flex items-center gap-3 rounded-xl px-2 py-2 text-sm text-mist-300 transition hover:bg-white/[0.05] hover:text-white"
+                >
+                  <app-icon [name]="t.icon" [size]="16" class="text-mist-500" />
+                  <span class="flex-1">{{ t.label }}</span>
+                  <app-icon name="chevron-right" [size]="14" class="text-mist-500" />
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <div class="surface p-6">
+          <p class="flex items-center gap-2 text-sm font-semibold text-white">
+            <app-icon name="languages" [size]="18" class="text-iris-300" /> Languages required
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            @for (lang of o.languages; track lang) {
+              <li class="chip"><app-flag [language]="lang" [width]="16" /> {{ lang }}</li>
+            }
+          </ul>
+          @if (learnableLanguages().length) {
+            <p class="mt-4 text-sm text-mist-400">
+              Not confident yet? Practise with short daily lessons.
+            </p>
+            <a routerLink="/languages" class="btn-ghost btn-sm mt-3 -ml-3 text-aurora-300">
+              Get ready in {{ learnableLanguages()[0].name }}
+              <app-icon name="arrow-right" [size]="14" />
+            </a>
+          }
+        </div>
+
+        <p class="px-1 text-xs text-mist-500">Published {{ o.publishedAt | longDate }}</p>
+      </aside>
+    </div>
+
+    @if (related().length) {
+      <section class="container-page pb-8" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="text-2xl font-semibold">You might also like</h2>
+        <ul class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          @for (r of related(); track r.id) {
+            <li><app-opportunity-card [opportunity]="r" /></li>
+          }
+        </ul>
+      </section>
+    }
+  </article>
+}

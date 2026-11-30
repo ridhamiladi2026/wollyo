@@ -1,0 +1,330 @@
+<!-- HERO -->
+<section class="relative isolate overflow-hidden">
+  <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div
+    class="absolute top-[-20%] left-1/2 -z-10 h-[640px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(94_233_192/0.16),transparent)] blur-2xl opacity-40 dark:opacity-100"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute top-[10%] right-[-10%] -z-10 h-[480px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(124_102_255/0.18),transparent)] blur-2xl opacity-40 dark:opacity-100"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="container-page grid items-center gap-16 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1fr_1fr] lg:pb-28"
+  >
+    <div class="animate-fade-up">
+      <p class="chip border-aurora-400/25 bg-aurora-400/[0.06] text-aurora-300">
+        <app-icon name="sparkles" [size]="14" />
+        Opportunities + languages, in one place
+      </p>
+
+      <h1 class="mt-6 text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+        Your world of
+        <span class="text-gradient">opportunity</span>, in every language.
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist-300">
+        Find scholarships, internships and global careers, then build the language skills to land
+        them. WOLLYO guides you from first search to signed offer.
+      </p>
+
+      <form
+        class="mt-9 flex max-w-xl flex-col gap-2 rounded-2xl border border-white/10 bg-ink-900/80 p-2 shadow-glow backdrop-blur sm:flex-row sm:rounded-full"
+        role="search"
+        [formGroup]="searchForm"
+        (ngSubmit)="submitSearch()"
+      >
+        <label for="hero-search" class="sr-only">Search opportunities</label>
+        <div class="flex flex-1 items-center gap-3 px-3">
+          <app-icon name="search" [size]="20" class="text-mist-500" />
+          <input
+            id="hero-search"
+            type="search"
+            formControlName="query"
+            placeholder="Try “scholarship Germany” or “remote”"
+            class="w-full bg-transparent py-2.5 text-base text-white placeholder:text-mist-500 focus:outline-none"
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="btn-primary btn-lg">
+          Explore <app-icon name="arrow-right" [size]="18" />
+        </button>
+      </form>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-sm text-mist-400">
+        <span>Popular:</span>
+        <a
+          routerLink="/opportunities"
+          [queryParams]="{ type: 'scholarship', funding: 'fully_funded' }"
+          class="chip hover:border-white/25 hover:text-white"
+        >
+          Fully funded scholarships
+        </a>
+        <a
+          routerLink="/opportunities"
+          [queryParams]="{ mode: 'remote' }"
+          class="chip hover:border-white/25 hover:text-white"
+        >
+          Remote
+        </a>
+        <a
+          routerLink="/opportunities"
+          [queryParams]="{ type: 'internship' }"
+          class="chip hover:border-white/25 hover:text-white"
+        >
+          Paid internships
+        </a>
+      </div>
+    </div>
+
+    <!-- Orbit visual -->
+    <app-hero-orbit
+      class="mx-auto hidden w-full max-w-[720px] sm:block lg:w-[112%] lg:max-w-none"
+      [count]="opportunities.all().length"
+      [cardEyebrow]="heroCardEyebrow()"
+      [cardTitle]="featured()[0]?.title ?? 'Global Masters Scholarship 2027'"
+    />
+  </div>
+
+  <!-- Stats strip (computed from the live catalogue) -->
+  <div class="border-y border-white/[0.06] bg-ink-900/40">
+    <dl class="container-page grid grid-cols-2 gap-y-6 py-8 sm:grid-cols-4">
+      @for (stat of stats(); track stat.label) {
+        <div
+          class="flex flex-col-reverse text-center sm:border-l sm:border-white/[0.06] sm:first:border-l-0"
+        >
+          <dt class="mt-1 text-xs tracking-wide text-mist-400 uppercase">{{ stat.label }}</dt>
+          <dd class="font-display text-3xl font-semibold text-white">
+            @if (opportunities.loading()) {
+              <span class="skeleton mx-auto block h-9 w-12"></span>
+            } @else {
+              {{ stat.value }}
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+    @if (opportunities.usingSampleData) {
+      <div class="container-page flex justify-center pb-6">
+        <app-sample-data-notice text="Figures are based on the sample catalogue" />
+      </div>
+    }
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="container-page py-24" aria-labelledby="categories-heading">
+  <app-section-heading
+    id="categories-heading"
+    eyebrow="Explore"
+    heading="Every path, one search away"
+    description="From fully funded master’s degrees to remote junior roles: filter by what matters to you."
+  />
+  <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    @for (cat of categories(); track cat.type) {
+      <li>
+        <a
+          routerLink="/opportunities"
+          [queryParams]="{ type: cat.type }"
+          class="surface-interactive group flex h-full flex-col p-5"
+        >
+          <span
+            class="grid size-11 place-items-center rounded-xl ring-1 ring-inset {{ cat.accent }}"
+          >
+            <app-icon [name]="cat.icon" [size]="20" />
+          </span>
+          <span class="mt-5 flex items-baseline justify-between gap-2">
+            <span class="font-display text-base font-semibold text-white">{{ cat.label }}</span>
+            <span class="text-xs text-mist-500">{{ cat.count }} open</span>
+          </span>
+          <span class="mt-1.5 text-sm text-mist-400">{{ cat.blurb }}</span>
+        </a>
+      </li>
+    }
+    <li>
+      <a
+        routerLink="/opportunities"
+        class="group flex h-full flex-col justify-between rounded-2xl border border-dashed border-white/15 p-5 transition hover:border-aurora-400/50"
+      >
+        <span class="font-display text-base font-semibold text-white">Browse everything</span>
+        <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-aurora-300">
+          All opportunities
+          <app-icon name="arrow-right" [size]="16" class="transition group-hover:translate-x-1" />
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- FEATURED -->
+<section class="relative py-24" aria-labelledby="featured-heading">
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-ink-900/60 to-transparent"
+    aria-hidden="true"
+  ></div>
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <app-section-heading
+        id="featured-heading"
+        eyebrow="Featured"
+        heading="Hand-picked this week"
+        description="Strong programmes with deadlines coming up. Save them to track progress."
+      />
+      <a routerLink="/opportunities" class="btn-secondary shrink-0">
+        View all <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      @if (opportunities.loading()) {
+        @for (i of [1, 2, 3]; track i) {
+          <app-card-skeleton />
+        }
+      } @else {
+        @for (o of featured(); track o.id) {
+          <app-opportunity-card [opportunity]="o" />
+        } @empty {
+          <p class="text-mist-400">No featured opportunities right now.</p>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="container-page py-24" aria-labelledby="how-heading">
+  <app-section-heading
+    id="how-heading"
+    align="center"
+    eyebrow="How it works"
+    heading="From curiosity to confirmed"
+    description="Three steps, one profile. WOLLYO keeps everything connected."
+  />
+  <div class="relative mt-14">
+    <div
+      class="absolute top-[3.25rem] right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-transparent via-white/15 to-transparent md:block"
+      aria-hidden="true"
+    ></div>
+    <ol class="relative grid gap-5 md:grid-cols-3">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="surface relative p-7">
+          <div class="flex items-center gap-4">
+            <span
+              class="relative grid size-12 place-items-center rounded-full border-[3px] border-double border-white/30 bg-ink-900 text-aurora-300"
+            >
+              <app-icon [name]="step.icon" [size]="20" />
+            </span>
+            <span class="font-display text-sm font-semibold text-mist-500">0{{ i + 1 }}</span>
+          </div>
+          <h3 class="mt-6 text-xl font-semibold">{{ step.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-mist-400">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="container-page py-12" aria-labelledby="languages-heading">
+  <div class="surface relative overflow-hidden p-8 sm:p-12 lg:p-16">
+    <div
+      class="absolute -top-32 -right-32 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(124_102_255/0.25),transparent)]"
+      aria-hidden="true"
+    ></div>
+    <div class="relative grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="eyebrow">Language learning</p>
+        <h2 id="languages-heading" class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+          Speak the language of the opportunity.
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-mist-400 sm:text-lg">
+          Short daily lessons, quizzes and speaking practice mapped to CEFR levels, so you know
+          exactly when you’re ready for that B2 requirement.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a routerLink="/dashboard/learn" class="btn-primary">
+            Start learning <app-icon name="arrow-right" [size]="16" />
+          </a>
+          <a routerLink="/languages" fragment="placement" class="btn-secondary">Test your level</a>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        @for (lang of languages; track lang.code) {
+          <li class="rounded-2xl border border-white/[0.07] bg-ink-900/70 p-4">
+            <app-flag [language]="lang.code" [width]="28" class="mb-3" />
+            <p class="font-display text-lg font-semibold text-white" [attr.lang]="lang.code">
+              {{ lang.nativeName }}
+            </p>
+            <p class="mt-0.5 text-xs text-mist-500">{{ lang.name }}</p>
+            <div class="mt-4 flex gap-1" aria-hidden="true">
+              @for (lvl of cefrLevels; track lvl) {
+                <span
+                  class="h-1 flex-1 rounded-full"
+                  [class.bg-aurora-400]="lang.levelsAvailable.includes(lvl)"
+                  [class.bg-white/10]="!lang.levelsAvailable.includes(lvl)"
+                ></span>
+              }
+            </div>
+            <p class="mt-2 text-[11px] text-mist-500">
+              {{ lang.levelsAvailable[0] }}–{{
+                lang.levelsAvailable[lang.levelsAvailable.length - 1]
+              }}
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER RESOURCES -->
+<section class="container-page py-24" aria-labelledby="career-heading">
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+    <app-section-heading
+      id="career-heading"
+      eyebrow="Career resources"
+      heading="Applications that stand out"
+      description="Guides, templates and checklists for CVs, motivation letters and interviews, written for international applicants."
+    />
+    <ul class="grid gap-4 sm:grid-cols-3">
+      @for (item of careerItems; track item.title) {
+        <li>
+          <a routerLink="/career-resources" class="surface-interactive flex h-full flex-col p-5">
+            <app-icon [name]="item.icon" [size]="22" class="text-iris-300" />
+            <span class="mt-4 font-display font-semibold text-white">{{ item.title }}</span>
+            <span class="mt-1 text-sm text-mist-400">{{ item.text }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="container-page pb-8" aria-labelledby="cta-heading">
+  <div
+    class="relative overflow-hidden rounded-3xl border border-aurora-400/20 bg-gradient-to-br from-aurora-400/15 via-ink-850 to-iris-500/15 px-6 py-16 text-center sm:px-16"
+  >
+    <div class="grid-lines absolute inset-0 -z-0 opacity-60" aria-hidden="true"></div>
+    <div class="relative">
+      <h2
+        id="cta-heading"
+        class="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl"
+      >
+        Your next chapter starts with one profile.
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-mist-300">
+        Create a free account to save opportunities, track deadlines and follow your language
+        progress.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a routerLink="/auth/sign-up" class="btn-primary btn-lg">
+          Create free account <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a routerLink="/opportunities" class="btn-secondary btn-lg">Browse first</a>
+      </div>
+    </div>
+  </div>
+</section>

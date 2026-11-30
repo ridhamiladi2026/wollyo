@@ -1,0 +1,208 @@
+<section class="relative isolate overflow-hidden border-b border-white/[0.06]">
+  <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container-page pt-14 pb-10 sm:pt-20">
+    <p class="eyebrow">Opportunities</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Discover what’s next</h1>
+    <p class="mt-4 max-w-2xl text-lg text-mist-400">
+      Scholarships, internships, jobs, fellowships and more, filtered to fit your goals.
+    </p>
+    @if (service.usingSampleData) {
+      <div class="mt-5"><app-sample-data-notice /></div>
+    }
+  </div>
+</section>
+
+<form
+  class="container-page py-10"
+  [formGroup]="form"
+  role="search"
+  aria-label="Filter opportunities"
+>
+  <!-- Search + mobile filter toggle -->
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <div class="relative flex-1">
+      <label for="opp-search" class="sr-only">Search by keyword, organisation or country</label>
+      <app-icon
+        name="search"
+        [size]="18"
+        class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-mist-500"
+      />
+      <input
+        id="opp-search"
+        type="search"
+        formControlName="query"
+        maxlength="100"
+        placeholder="Search by keyword, organisation or country"
+        class="field-input rounded-full py-3 pl-11 text-base"
+        autocomplete="off"
+      />
+    </div>
+    <button
+      type="button"
+      class="btn-secondary lg:hidden"
+      aria-controls="filter-panel"
+      [attr.aria-expanded]="filtersOpen()"
+      (click)="toggleFilters()"
+    >
+      <app-icon name="sliders" [size]="16" />
+      Filters
+      @if (activeCount()) {
+        <span
+          class="grid size-5 place-items-center rounded-full bg-aurora-400 text-[11px] font-bold text-on-accent"
+        >
+          {{ activeCount() }}
+        </span>
+      }
+    </button>
+  </div>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
+    <!-- Filters -->
+    <aside id="filter-panel" [class.hidden]="!filtersOpen()" class="lg:block" aria-label="Filters">
+      <div class="surface space-y-7 p-5 lg:sticky lg:top-24">
+        <fieldset>
+          <legend class="field-label">Type</legend>
+          <div class="mt-1 flex flex-wrap gap-2" formGroupName="types">
+            @for (opt of typeOptions; track opt.value) {
+              <label class="chip-toggle">
+                <input type="checkbox" class="sr-only" [formControlName]="opt.value" />
+                <app-icon [name]="opt.icon" [size]="14" />
+                {{ opt.label }}
+                @if (facets().typeCounts.get(opt.value); as count) {
+                  <span class="text-mist-500">{{ count }}</span>
+                }
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="f-country" class="field-label">Country</label>
+          <select id="f-country" formControlName="country" class="field-input">
+            <option value="">All countries</option>
+            @for (c of facets().countries; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label for="f-funding" class="field-label">Funding</label>
+          <select id="f-funding" formControlName="funding" class="field-input">
+            <option value="">Any funding</option>
+            @for (f of fundingOptions; track f[0]) {
+              <option [value]="f[0]">{{ f[1] }}</option>
+            }
+          </select>
+        </div>
+
+        <fieldset>
+          <legend class="field-label">Work mode</legend>
+          <div
+            class="mt-1 grid grid-cols-4 gap-1 rounded-full border border-white/10 bg-ink-900 p-1 text-xs"
+          >
+            <label
+              class="cursor-pointer rounded-full py-1.5 text-center text-mist-300 has-checked:bg-white/10 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-aurora-400"
+            >
+              <input type="radio" class="sr-only" formControlName="workMode" value="" /> Any
+            </label>
+            @for (m of workModeOptions; track m[0]) {
+              <label
+                class="cursor-pointer rounded-full py-1.5 text-center text-mist-300 has-checked:bg-white/10 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-aurora-400"
+              >
+                <input type="radio" class="sr-only" formControlName="workMode" [value]="m[0]" />
+                {{ m[1] }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="f-language" class="field-label">Language required</label>
+          <select id="f-language" formControlName="language" class="field-input">
+            <option value="">Any language</option>
+            @for (l of facets().languages; track l) {
+              <option [value]="l">{{ l }}</option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label for="f-closing" class="field-label">Deadline</label>
+          <select id="f-closing" formControlName="closingWithinDays" class="field-input">
+            @for (c of closingOptions; track c.value) {
+              <option [ngValue]="c.value">{{ c.label }}</option>
+            }
+          </select>
+        </div>
+
+        @if (hasAnyFilter()) {
+          <button type="button" class="btn-ghost btn-sm w-full" (click)="clearFilters()">
+            <app-icon name="x" [size]="14" /> Clear all filters
+          </button>
+        }
+      </div>
+    </aside>
+
+    <!-- Results -->
+    <div>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-mist-400" aria-live="polite" aria-atomic="true">
+          @if (service.loading()) {
+            Loading opportunities…
+          } @else {
+            <span class="font-semibold text-white">{{ results().length }}</span>
+            {{ results().length === 1 ? 'opportunity' : 'opportunities' }}
+          }
+        </p>
+        <div class="flex items-center gap-2">
+          <label for="f-sort" class="text-sm text-mist-400">Sort by</label>
+          <select id="f-sort" formControlName="sort" class="field-input w-auto py-2">
+            @for (s of sortOptions; track s.value) {
+              <option [value]="s.value">{{ s.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      @switch (service.state()) {
+        @case ('error') {
+          <app-error-state
+            heading="Opportunities didn’t load"
+            [message]="service.error() ?? ''"
+            (retry)="service.load(true)"
+          />
+        }
+        @case ('loaded') {
+          @if (results().length) {
+            <ul class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              @for (o of results(); track o.id) {
+                <li><app-opportunity-card [opportunity]="o" /></li>
+              }
+            </ul>
+          } @else {
+            <app-empty-state
+              icon="search"
+              heading="No matches yet"
+              message="Try removing a filter or searching for a broader term. New opportunities are added every week."
+            >
+              @if (hasAnyFilter()) {
+                <button type="button" class="btn-secondary" (click)="clearFilters()">
+                  Clear filters
+                </button>
+              }
+              <a routerLink="/languages" class="btn-ghost">Explore languages</a>
+            </app-empty-state>
+          }
+        }
+        @default {
+          <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+              <app-card-skeleton />
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+</form>

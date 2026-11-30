@@ -1,0 +1,88 @@
+import type { WollyoEvent } from '../models/event.model';
+
+/** SAMPLE DATA: hosts and organisations are fictional. Times are in Tunis time (UTC+1). */
+export const SAMPLE_EVENTS: WollyoEvent[] = [
+  {
+    id: 'evt-cv-ats',
+    title: 'Secrets of a CV that passes ATS filters',
+    type: 'webinar',
+    host: { name: 'Léa Martin (sample)', role: 'Talent acquisition manager' },
+    start: '2026-10-28T18:00:00+01:00',
+    durationMinutes: 60,
+    language: 'English',
+    format: 'online',
+    location: null,
+    summary:
+      'How recruiters and applicant tracking systems read your CV, and the 10 fixes that make the biggest difference.',
+    topics: ['CV', 'ATS', 'Keywords'],
+  },
+  {
+    id: 'evt-scholarship-letter',
+    title: 'Writing a winning scholarship motivation letter',
+    type: 'workshop',
+    host: { name: 'Youssef Ben Salem (sample)', role: 'Former scholarship panel member' },
+    start: '2026-11-05T17:30:00+01:00',
+    durationMinutes: 90,
+    language: 'French',
+    format: 'online',
+    location: null,
+    summary:
+      'A hands-on workshop: structure, storytelling and the mistakes that get letters rejected. Bring a draft!',
+    topics: ['Scholarships', 'Motivation letter'],
+  },
+  {
+    id: 'evt-germany-qa',
+    title: 'Studying in Germany: live Q&A',
+    type: 'live-qa',
+    host: { name: 'Anna Keller (sample)', role: 'International student advisor' },
+    start: '2026-11-12T19:00:00+01:00',
+    durationMinutes: 45,
+    language: 'English',
+    format: 'online',
+    location: null,
+    summary:
+      'Tuition, blocked accounts, visas and which German level you really need. Ask your questions live.',
+    topics: ['Germany', 'Visa', 'German'],
+  },
+  {
+    id: 'evt-interview-masterclass',
+    title: 'Interview masterclass: the STAR method in practice',
+    type: 'masterclass',
+    host: { name: 'Sarah Haddad (sample)', role: 'Career coach' },
+    start: '2026-11-19T18:30:00+01:00',
+    durationMinutes: 75,
+    language: 'English',
+    format: 'online',
+    location: null,
+    summary: 'Turn your experience into memorable stories, with live mock interviews and feedback.',
+    topics: ['Interviews', 'STAR'],
+  },
+  {
+    id: 'evt-tunis-meetup',
+    title: 'WOLLYO meetup: opportunities abroad',
+    type: 'workshop',
+    host: { name: 'WOLLYO team (sample)', role: 'Community' },
+    start: '2026-11-28T10:00:00+01:00',
+    durationMinutes: 180,
+    language: 'Arabic',
+    format: 'in-person',
+    location: 'Tunis',
+    summary:
+      'Meet alumni who studied and worked abroad, get your CV reviewed and practise interviews in small groups.',
+    topics: ['Networking', 'CV review'],
+  },
+  {
+    id: 'evt-remote-jobs',
+    title: 'Landing your first remote job',
+    type: 'webinar',
+    host: { name: 'Karim Mansour (sample)', role: 'Engineering manager' },
+    start: '2026-12-03T18:00:00+01:00',
+    durationMinutes: 60,
+    language: 'English',
+    format: 'online',
+    location: null,
+    summary:
+      'Where remote junior roles are posted, how to stand out in async interviews and how to show you can work independently.',
+    topics: ['Remote', 'Jobs'],
+  },
+];

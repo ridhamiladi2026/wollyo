@@ -1,0 +1,141 @@
+<header>
+  <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Your profile</h1>
+  <p class="mt-1 text-mist-400">Organisers see this when you apply through WOLLYO.</p>
+</header>
+
+@switch (state()) {
+  @case ('loading') {
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]" aria-hidden="true">
+      <div class="skeleton h-96 rounded-2xl"></div>
+      <div class="skeleton h-48 rounded-2xl"></div>
+    </div>
+  }
+  @case ('error') {
+    <div class="mt-8">
+      <app-error-state
+        heading="We couldn’t load your profile"
+        message="Your account data isn’t available right now. If you just set up the project, apply the database migration, then try again."
+        (retry)="load()"
+      />
+    </div>
+  }
+  @default {
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <form [formGroup]="form" (ngSubmit)="save()" class="surface space-y-5 p-6" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="p-name" class="field-label">Full name</label>
+            <input
+              id="p-name"
+              formControlName="fullName"
+              autocomplete="name"
+              class="field-input"
+              [attr.aria-invalid]="showError('fullName')"
+              aria-describedby="p-name-err"
+            />
+            @if (showError('fullName')) {
+              <p id="p-name-err" class="field-error">Enter your name (2–80 characters).</p>
+            }
+          </div>
+          <div>
+            <label for="p-headline" class="field-label">Headline</label>
+            <input
+              id="p-headline"
+              formControlName="headline"
+              placeholder="e.g. Engineering student, French B2"
+              class="field-input"
+              [attr.aria-invalid]="showError('headline')"
+            />
+            @if (showError('headline')) {
+              <p class="field-error">Keep it under 120 characters.</p>
+            }
+          </div>
+          <div>
+            <label for="p-country" class="field-label">Country</label>
+            <input
+              id="p-country"
+              formControlName="country"
+              autocomplete="country-name"
+              class="field-input"
+              [attr.aria-invalid]="showError('country')"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <div class="flex items-baseline justify-between">
+              <label for="p-bio" class="field-label">About you</label>
+              <span class="text-xs text-mist-500" aria-live="polite">{{ bioLength() }} / 2000</span>
+            </div>
+            <textarea
+              id="p-bio"
+              formControlName="bio"
+              rows="6"
+              class="field-input resize-y"
+              placeholder="Your goals, experience and what you’re looking for."
+              [attr.aria-invalid]="showError('bio')"
+            ></textarea>
+            @if (showError('bio')) {
+              <p class="field-error">Keep it under 2000 characters.</p>
+            }
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-3 border-t border-white/[0.07] pt-5">
+          @if (form.dirty) {
+            <span class="text-xs text-mist-500">Unsaved changes</span>
+          }
+          <button type="submit" class="btn-primary" [disabled]="saving() || form.pristine">
+            {{ saving() ? 'Saving…' : 'Save profile' }}
+          </button>
+        </div>
+      </form>
+
+      <aside class="space-y-6">
+        <section class="surface p-6" aria-labelledby="cv-heading">
+          <h2 id="cv-heading" class="flex items-center gap-2 font-sans text-base font-semibold">
+            <app-icon name="file-text" [size]="18" /> Your CV
+          </h2>
+          <p class="mt-1 text-sm text-mist-400">
+            PDF or Word, up to 5 MB. Stored privately: only you can see it.
+          </p>
+
+          @if (cvFiles().length) {
+            <ul class="mt-4 space-y-2">
+              @for (f of cvFiles(); track f) {
+                <li>
+                  <button
+                    type="button"
+                    class="flex w-full items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-left text-sm text-mist-200 hover:border-white/25"
+                    (click)="openCv(f)"
+                  >
+                    <app-icon name="file-text" [size]="16" class="text-mist-500" />
+                    <span class="flex-1 truncate">{{ f }}</span>
+                    <app-icon name="external" [size]="14" class="text-mist-500" />
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+
+          <label
+            class="btn-secondary mt-4 w-full cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-aurora-400"
+            [class.opacity-50]="uploading()"
+          >
+            <app-icon name="share" [size]="16" />
+            {{ uploading() ? 'Uploading…' : 'Upload CV' }}
+            <input
+              type="file"
+              class="sr-only"
+              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              [disabled]="uploading()"
+              (change)="uploadCv($event)"
+            />
+          </label>
+        </section>
+
+        <section class="surface p-6">
+          <h2 class="font-sans text-base font-semibold">Account</h2>
+          <p class="mt-2 truncate text-sm text-mist-400">{{ auth.user()?.email }}</p>
+        </section>
+      </aside>
+    </div>
+  }
+}

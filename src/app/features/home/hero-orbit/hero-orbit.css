@@ -1,0 +1,245 @@
+/* Sizes use cqw (1cqw = 1% of the orbit width) so the artwork scales as one piece.
+   max() keeps text legible on smaller screens. */
+.orbit {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--font-sans);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ring {
+  stroke: var(--orbit-ring);
+  stroke-width: 1.5;
+}
+.ring-inner {
+  stroke: var(--orbit-ring-inner);
+  stroke-width: var(--orbit-ring-inner-width);
+}
+
+/* Neon arcs and nodes are part of the dark theme only. */
+.arc,
+.nodes {
+  display: var(--orbit-glow-display);
+}
+.arc {
+  animation: breathe 6s ease-in-out infinite;
+}
+.node {
+  animation: pulse 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.center {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.count {
+  font-size: max(30px, 6.4cqw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--orbit-strong);
+}
+.caption {
+  margin-top: 1.7cqw;
+  font-size: max(10px, 1.6cqw);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orbit-caption);
+}
+
+/* The orbit system rotates around the centre of the rings (495, 440 in the 1024×875 frame). */
+.spin {
+  position: absolute;
+  inset: 0;
+  transform-origin: 48.34% 50.29%;
+  animation: spin 90s linear infinite;
+}
+.pill-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+/* Counter-rotation keeps every greeting upright while its orbit turns. */
+.pill {
+  display: grid;
+  animation: spin 90s linear infinite reverse;
+  place-items: center;
+  width: 11.3cqw;
+  min-width: 64px;
+  height: 3.9cqw;
+  min-height: 24px;
+  border-radius: max(8px, 1.4cqw);
+  border: 1px solid var(--orbit-pill-border);
+  background: var(--orbit-pill-bg);
+  box-shadow: var(--orbit-pill-shadow);
+  backdrop-filter: blur(10px);
+  font-size: max(10px, 1.65cqw);
+  font-weight: 500;
+  color: var(--orbit-pill-text);
+}
+
+.orbit:hover .spin,
+.orbit:hover .pill {
+  animation-play-state: paused;
+}
+
+.glass {
+  position: absolute;
+  border: 1px solid var(--orbit-glass-border);
+  background: var(--orbit-glass-bg);
+  box-shadow: var(--orbit-glass-shadow);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-radius: max(12px, 2.2cqw);
+  animation: float 9s ease-in-out infinite;
+  z-index: 1;
+}
+
+.card-scholarship {
+  padding: 2.2cqw 2.3cqw 1.9cqw;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+.eyebrow-text {
+  font-size: max(9px, 1.5cqw);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--orbit-eyebrow);
+}
+.close {
+  width: max(12px, 1.9cqw);
+  color: var(--orbit-icon);
+}
+.close ::ng-deep svg {
+  width: 100%;
+  height: auto;
+}
+.card-title {
+  margin-top: 1.1cqw;
+  font-size: max(12px, 2.05cqw);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--orbit-strong);
+  max-width: 19ch;
+}
+.bar {
+  margin-top: 2cqw;
+  height: max(4px, 0.8cqw);
+  border-radius: 999px;
+  background: var(--orbit-bar-track);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--orbit-bar-fill);
+  box-shadow: var(--orbit-bar-glow);
+}
+.muted {
+  margin-top: 1.4cqw;
+  font-size: max(9px, 1.5cqw);
+  color: var(--orbit-muted);
+}
+
+.card-streak {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2.2cqw 2.4cqw;
+  animation-delay: -4.5s;
+}
+.card-streak .muted {
+  margin-top: 0.3cqw;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 5.1cqw;
+  height: 5.1cqw;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 999px;
+  color: var(--orbit-badge-icon);
+  background: var(--orbit-badge-bg);
+  border: 1px solid var(--orbit-badge-border);
+  box-shadow: var(--orbit-badge-shadow);
+}
+.badge app-icon {
+  width: 46%;
+}
+.badge ::ng-deep svg {
+  width: 100%;
+  height: auto;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.streak-title {
+  font-size: max(11px, 1.85cqw);
+  font-weight: 600;
+  color: var(--orbit-strong);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  align-self: flex-start;
+  color: var(--orbit-icon);
+}
+.dots {
+  font-size: max(12px, 1.9cqw);
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.8cqw);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}

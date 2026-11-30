@@ -1,0 +1,193 @@
+/* A4 at 96 dpi. Fixed "paper" colours, independent of the app theme. */
+.cv-sheet {
+  --accent: #0f766e;
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #e5e7eb;
+  width: 794px;
+  min-height: 1123px;
+  background: #fff;
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+.name {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: inherit;
+}
+.title {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+section {
+  margin-top: 18px;
+}
+h2 {
+  font-family: Sora, Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.entry + .entry {
+  margin-top: 10px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.row span {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.sub,
+.text {
+  color: var(--muted);
+}
+.bullets {
+  margin-top: 4px;
+  padding-left: 14px;
+  list-style: disc;
+}
+.bullets li::marker {
+  color: var(--accent);
+}
+.summary {
+  color: #1f2937;
+}
+
+/* Sidebar template */
+.tpl-sidebar {
+  flex-direction: row;
+}
+.tpl-sidebar .side {
+  width: 250px;
+  flex-shrink: 0;
+  padding: 36px 26px;
+  background: var(--accent);
+  color: #fff;
+}
+.tpl-sidebar .side h2 {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.3);
+  margin-top: 22px;
+}
+.tpl-sidebar .photo {
+  margin-bottom: 16px;
+  border: 3px solid rgb(255 255 255 / 0.6);
+}
+.tpl-sidebar .title {
+  opacity: 0.85;
+}
+.tpl-sidebar .contact {
+  margin-top: 14px;
+  font-size: 11px;
+  word-break: break-word;
+}
+.tpl-sidebar .contact li + li {
+  margin-top: 3px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chips li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 11px;
+}
+.langs li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+.langs li + li,
+.certs li + li {
+  margin-top: 4px;
+}
+.certs small {
+  display: block;
+  opacity: 0.75;
+}
+.tpl-sidebar .main {
+  flex: 1;
+  padding: 30px 32px;
+}
+.tpl-sidebar .main > section:first-child {
+  margin-top: 6px;
+}
+
+/* Classic & minimal templates */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 34px 44px 20px;
+}
+.tpl-classic .head {
+  border-bottom: 4px solid var(--accent);
+}
+.tpl-classic .title {
+  color: var(--accent);
+}
+.contact-line {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.tpl-classic .main,
+.tpl-minimal .main {
+  padding: 4px 44px 36px;
+}
+.inline-list {
+  color: #1f2937;
+}
+.tpl-minimal .head {
+  padding-bottom: 8px;
+}
+.tpl-minimal .name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.tpl-minimal h2 {
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+}
+.tpl-minimal .title {
+  color: var(--muted);
+  font-weight: 500;
+}

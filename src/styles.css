@@ -1,0 +1,366 @@
+@import 'tailwindcss';
+
+/* `dark:` utilities follow the app theme (data-theme on <html>), not the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------
+   WOLLYO design tokens
+   Two themes share one set of names. The values in @theme are the
+   DARK theme; the light theme (the default) re-maps them below.
+   - ink-*   surfaces (darkest = page background)
+   - mist-*  text (50 = headings … 500 = faint)
+   - white   "line-work" colour for borders/overlays/strong text; it is
+             re-mapped to near-black in light mode so white/10 etc. flip.
+   - aurora  mint action colour, iris violet accent.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #05060a;
+  --color-ink-900: #0a0c13;
+  --color-ink-850: #0e111a;
+  --color-ink-800: #131722;
+  --color-ink-700: #1b2030;
+  --color-ink-600: #262c3f;
+
+  /* Drop Tailwind's built-in "mist" palette so only these theme-aware shades exist. */
+  --color-mist-*: initial;
+  --color-mist-50: #f5f7fb;
+  --color-mist-200: #d3d8e4;
+  --color-mist-300: #b4bccd;
+  --color-mist-400: #8e97ac;
+  --color-mist-500: #6b7489;
+
+  --color-aurora-300: #8ff5d6;
+  --color-aurora-400: #5ee9c0;
+  --color-aurora-500: #2fd3a6;
+  --color-iris-300: #b7aaff;
+  --color-iris-400: #9a88ff;
+  --color-iris-500: #7c66ff;
+  --color-white: #ffffff;
+  /* Text placed on the mint accent, identical in both themes. */
+  --color-on-accent: #05060a;
+  --color-ember-400: #ffb86b;
+  --color-rose-400: #ff7a90;
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 60px -20px rgb(94 233 192 / 0.25);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.8);
+
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Themes. Light is the default; <html data-theme="dark"> switches.
+   ------------------------------------------------------------------ */
+:root {
+  --headline-gradient: linear-gradient(100deg, #ffffff 10%, #8ff5d6 55%, #b7aaff 95%);
+  --grid-line: rgb(255 255 255 / 0.035);
+
+  /* Hero orbit */
+  --orbit-ring: rgb(255 255 255 / 0.2);
+  --orbit-ring-inner: rgb(255 255 255 / 0.3);
+  --orbit-ring-inner-width: 1.5;
+  --orbit-glow-display: inline;
+  --orbit-strong: #ffffff;
+  --orbit-caption: #8e97ac;
+  --orbit-pill-text: #e7e9ee;
+  --orbit-pill-border: rgb(255 255 255 / 0.2);
+  --orbit-pill-bg: linear-gradient(180deg, rgb(255 255 255 / 0.19), rgb(255 255 255 / 0.09));
+  --orbit-pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --orbit-glass-border: rgb(255 255 255 / 0.17);
+  --orbit-glass-bg: linear-gradient(150deg, rgb(98 104 116 / 0.5), rgb(58 62 72 / 0.48));
+  --orbit-glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 24px 60px -16px rgb(0 0 0 / 0.75);
+  --orbit-eyebrow: #5ee9c0;
+  --orbit-icon: rgb(255 255 255 / 0.75);
+  --orbit-muted: rgb(255 255 255 / 0.6);
+  --orbit-bar-track: rgb(255 255 255 / 0.12);
+  --orbit-bar-fill: linear-gradient(90deg, #36d6cc, #62f0dc);
+  --orbit-bar-glow: 0 0 12px rgb(62 230 220 / 0.6);
+  --orbit-badge-icon: #c9bcff;
+  --orbit-badge-bg: radial-gradient(
+    circle at 35% 30%,
+    rgb(160 140 255 / 0.35),
+    rgb(40 44 70 / 0.9)
+  );
+  --orbit-badge-border: rgb(200 190 255 / 0.35);
+  --orbit-badge-shadow: 0 0 18px rgb(150 120 255 / 0.25);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root:not([data-theme='dark']) {
+  color-scheme: light;
+
+  --color-ink-950: #f7f8fa;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #f3f4f7;
+  --color-ink-700: #e9ebf0;
+  --color-ink-600: #dde0e7;
+
+  --color-mist-50: #0b0d12;
+  --color-mist-200: #262b36;
+  --color-mist-300: #3b4150;
+  --color-mist-400: #5d6577;
+  --color-mist-500: #7d8597;
+
+  --color-white: #0b0d12;
+
+  --color-aurora-300: #0b8a68;
+  --color-iris-300: #5b47d6;
+  --color-iris-400: #7c66ff;
+  --color-ember-400: #b45309;
+  --color-rose-400: #e11d48;
+  --color-sky-300: #0369a1;
+  --color-teal-300: #0f766e;
+  --color-fuchsia-300: #a21caf;
+
+  --shadow-glow: 0 0 0 1px rgb(16 24 40 / 0.06), 0 20px 50px -24px rgb(16 24 40 / 0.2);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 14px 32px -18px rgb(16 24 40 / 0.16);
+
+  --headline-gradient: linear-gradient(100deg, #0b0d12 8%, #2f2a52 42%, #5d519c 78%, #7466b8 100%);
+  --grid-line: rgb(16 24 40 / 0.045);
+
+  --orbit-ring: rgb(16 24 40 / 0.1);
+  --orbit-ring-inner: rgb(16 24 40 / 0.16);
+  --orbit-ring-inner-width: 3;
+  --orbit-glow-display: none;
+  --orbit-strong: #0b0d12;
+  --orbit-caption: #262b36;
+  --orbit-pill-text: #262b36;
+  --orbit-pill-border: rgb(16 24 40 / 0.12);
+  --orbit-pill-bg: linear-gradient(180deg, #ffffff, #f6f7f9);
+  --orbit-pill-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 6px 16px -10px rgb(16 24 40 / 0.2);
+  --orbit-glass-border: rgb(16 24 40 / 0.1);
+  --orbit-glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(240 241 245 / 0.88));
+  --orbit-glass-shadow: inset 0 1px 0 #ffffff, 0 20px 44px -20px rgb(16 24 40 / 0.28);
+  --orbit-eyebrow: #262b36;
+  --orbit-icon: #5d6577;
+  --orbit-muted: #5d6577;
+  --orbit-bar-track: #e6e8ec;
+  --orbit-bar-fill: linear-gradient(90deg, #9aa0ab, #b4b9c3);
+  --orbit-bar-glow: none;
+  --orbit-badge-icon: #262b36;
+  --orbit-badge-bg: linear-gradient(180deg, #f3f4f7, #e7e9ee);
+  --orbit-badge-border: rgb(16 24 40 / 0.1);
+  --orbit-badge-shadow: none;
+}
+
+@layer base {
+  :root {
+    /* Angular Material system tokens, mapped to the WOLLYO palette (used by MatSnackBar). */
+    --mat-sys-inverse-surface: var(--color-mist-50);
+    --mat-sys-inverse-on-surface: var(--color-ink-900);
+    --mat-sys-inverse-primary: #0f8f6c;
+    --mat-sys-corner-extra-small: 0.75rem;
+    --mat-sys-body-medium-font: var(--font-sans);
+    --mat-sys-body-medium-size: 0.9rem;
+    --mat-sys-body-medium-weight: 500;
+    --mat-sys-body-medium-line-height: 1.4;
+    --mat-sys-body-medium-tracking: 0;
+    --mat-sys-label-large-font: var(--font-sans);
+    --mat-sys-label-large-size: 0.875rem;
+    --mat-sys-label-large-weight: 600;
+    --mat-sys-label-large-line-height: 1.25;
+    --mat-sys-label-large-tracking: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-mist-200 antialiased;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-mist-50;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(94 233 192 / 0.35);
+    color: inherit;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-aurora-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reusable component classes, defined as utilities so they can be
+   composed with @apply and refined with regular utilities.
+   ------------------------------------------------------------------ */
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-aurora-300 uppercase;
+}
+
+@utility text-gradient {
+  background: var(--headline-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface {
+  @apply rounded-2xl border border-white/[0.07] bg-ink-850/80 shadow-card;
+}
+
+@utility surface-interactive {
+  @apply surface transition duration-300 hover:-translate-y-0.5 hover:border-white/15 hover:bg-ink-800/90;
+}
+
+/* Buttons: size comes from custom properties so btn-sm / btn-lg never fight the base. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 select-none disabled:pointer-events-none disabled:opacity-50;
+  padding: var(--btn-py, 0.625rem) var(--btn-px, 1.25rem);
+  font-size: var(--btn-text, 0.875rem);
+  line-height: 1.25rem;
+}
+@utility btn-lg {
+  --btn-py: 0.875rem;
+  --btn-px: 1.5rem;
+  --btn-text: 1rem;
+}
+@utility btn-sm {
+  --btn-py: 0.375rem;
+  --btn-px: 0.875rem;
+  --btn-text: 0.75rem;
+}
+@utility btn-primary {
+  @apply btn bg-aurora-400 text-on-accent shadow-[0_8px_30px_-8px_rgb(94_233_192/0.6)] hover:brightness-105 active:scale-[0.98];
+}
+@utility btn-secondary {
+  @apply btn border border-white/15 bg-white/[0.04] text-mist-50 hover:border-white/30 hover:bg-white/[0.08] active:scale-[0.98];
+}
+@utility btn-ghost {
+  @apply btn text-mist-200 hover:bg-white/[0.06] hover:text-white;
+}
+
+/* Forms */
+@utility field-label {
+  @apply mb-1.5 block text-sm font-medium text-mist-200;
+}
+@utility field-input {
+  @apply w-full rounded-xl border border-white/10 bg-ink-900 px-3.5 py-2.5 text-sm text-mist-50 transition placeholder:text-mist-500 focus:border-aurora-400/70 focus:ring-2 focus:ring-aurora-400/20 focus:outline-none aria-[invalid=true]:border-rose-400/70;
+}
+@utility field-error {
+  @apply mt-1.5 text-xs font-medium text-rose-400;
+}
+@utility field-hint {
+  @apply mt-1.5 text-xs text-mist-400;
+}
+
+/* Chips */
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-mist-200 transition;
+}
+@utility chip-toggle {
+  @apply chip cursor-pointer hover:border-white/25 hover:text-white has-checked:border-aurora-400/60 has-checked:bg-aurora-400/10 has-checked:text-aurora-300 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aurora-400;
+}
+
+/* Hairline grid used behind hero sections */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+@utility skeleton {
+  @apply animate-pulse rounded-lg bg-white/[0.06];
+}
+
+@layer components {
+  select.field-input {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e97ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+}
+
+/* Printing a single sheet (CV, interview sheet, letter): add body.printing and mark the element
+   to print with .print-root. Everything else is hidden. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body.printing {
+    background: #fff !important;
+  }
+  body.printing * {
+    visibility: hidden !important;
+  }
+  body.printing .print-root,
+  body.printing .print-root * {
+    visibility: visible !important;
+  }
+  body.printing .print-root {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    transform: none !important;
+  }
+}

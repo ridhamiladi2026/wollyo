@@ -1,0 +1,238 @@
+<!-- Greeting + next deadline -->
+<section
+  class="flex flex-col gap-6 border-b border-white/[0.07] pb-8 lg:flex-row lg:items-end lg:justify-between"
+>
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+      Hello, {{ firstName() }} <span aria-hidden="true">👋</span>
+    </h1>
+    <p class="mt-2 text-lg text-mist-400">Everything you need to land your next opportunity.</p>
+  </div>
+
+  @if (nextDeadline(); as next) {
+    @let o = next.opportunity;
+    @let date = day(o.deadline!);
+    <div class="w-full lg:max-w-md">
+      <p class="mb-2 text-sm font-medium text-mist-400">
+        {{ next.fromSaved ? 'Your next deadline' : 'Closing soon' }}
+      </p>
+      <a
+        [routerLink]="['/opportunities', o.slug]"
+        class="surface-interactive flex items-center gap-4 p-4"
+      >
+        <span
+          class="grid size-14 shrink-0 place-items-center rounded-2xl border-[3px] border-double border-white/25 text-center leading-none"
+          aria-hidden="true"
+        >
+          <span>
+            <span class="block font-display text-lg font-semibold text-white">{{ date.day }}</span>
+            <span class="block text-[10px] tracking-wider text-mist-400 uppercase">{{
+              date.month
+            }}</span>
+          </span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate font-semibold text-white">{{ o.title }}</span>
+          <span class="mt-0.5 block truncate text-xs text-mist-400">
+            {{ typeLabels[o.type] }} · {{ o.country }} · {{ (o.deadline | deadline).label }}
+          </span>
+        </span>
+        <app-icon name="chevron-right" [size]="18" class="text-mist-500" />
+      </a>
+    </div>
+  }
+</section>
+
+<!-- Start here -->
+<section class="mt-8 rounded-3xl bg-white/[0.025] p-4 sm:p-5" aria-labelledby="start-heading">
+  <h2 id="start-heading" class="px-1 font-sans text-base font-semibold">Start here</h2>
+  <div class="mt-4 grid gap-3 md:grid-cols-2">
+    <app-action-card
+      icon="search"
+      title="Discover opportunities"
+      badge="Free"
+      description="Scholarships, internships, jobs and exchanges, filtered to your goals."
+      link="/opportunities"
+      cta="Explore opportunities"
+    />
+    @if (bestLanguage(); as lang) {
+      <app-action-card
+        icon="languages"
+        title="Keep learning"
+        badge="Free"
+        [description]="
+          lang.currentLevel + ' · ' + lang.streakDays + '-day streak · ' + lang.xp + ' XP'
+        "
+        link="/dashboard/languages"
+        cta="Continue learning"
+      />
+    } @else {
+      <app-action-card
+        icon="languages"
+        title="Learn a language"
+        badge="Free"
+        description="Short daily lessons mapped to CEFR levels. Start by testing your exact level."
+        link="/languages"
+        fragment="placement"
+        cta="Check my level"
+      />
+    }
+  </div>
+</section>
+
+<!-- Saved -->
+<section class="mt-6 rounded-3xl bg-white/[0.025] p-4 sm:p-5" aria-labelledby="saved-heading">
+  <div class="flex items-center justify-between px-1">
+    <h2 id="saved-heading" class="font-sans text-base font-semibold">Your saved opportunities</h2>
+    @if (saved().length) {
+      <a
+        routerLink="/dashboard/saved"
+        class="text-sm font-semibold text-aurora-300 hover:underline"
+      >
+        View all ({{ saved().length }})
+      </a>
+    }
+  </div>
+  <div class="mt-4">
+    @if (opportunities.loading()) {
+      <div class="space-y-2" aria-hidden="true">
+        <div class="skeleton h-16 rounded-2xl"></div>
+        <div class="skeleton h-16 rounded-2xl"></div>
+      </div>
+    } @else if (saved().length) {
+      <ul class="space-y-2">
+        @for (o of saved().slice(0, 3); track o.id) {
+          @let d = o.deadline | deadline;
+          <li>
+            <a
+              [routerLink]="['/opportunities', o.slug]"
+              class="surface-interactive flex items-center gap-4 px-5 py-4"
+            >
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-semibold text-white">{{ o.title }}</span>
+                <span class="block truncate text-sm text-mist-400">{{ o.organization }}</span>
+              </span>
+              <span
+                class="hidden shrink-0 text-xs font-medium sm:block"
+                [class.text-ember-400]="d.tone === 'soon'"
+                [class.text-mist-400]="d.tone !== 'soon'"
+                >{{ d.label }}</span
+              >
+              <app-icon name="chevron-right" [size]="18" class="text-mist-500" />
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-empty-state
+        icon="bookmark"
+        heading="Nothing saved yet"
+        message="Tap the bookmark on any opportunity to keep it here and follow its deadline."
+      >
+        <a routerLink="/opportunities" class="btn-primary">Discover opportunities</a>
+      </app-empty-state>
+    }
+  </div>
+</section>
+
+<!-- Tools -->
+<section class="mt-6 rounded-3xl bg-white/[0.025] p-4 sm:p-5" aria-labelledby="tools-heading">
+  <h2 id="tools-heading" class="px-1 font-sans text-base font-semibold">Tools</h2>
+  <div class="mt-4 grid gap-3 md:grid-cols-2">
+    <app-action-card
+      icon="file-text"
+      title="CV builder"
+      badge="New"
+      description="An ATS-friendly CV with live preview, 3 templates and PDF export."
+      link="/dashboard/tools/cv-builder"
+    />
+    <app-action-card
+      icon="target"
+      title="Job match"
+      badge="New"
+      description="See how your CV fits an opportunity: keywords, language levels, next steps."
+      link="/dashboard/tools/job-match"
+    />
+    <app-action-card
+      icon="sparkles"
+      title="Motivation letter"
+      description="A strong first draft from your CV and the opportunity, in English or French."
+      link="/dashboard/tools/motivation-letter"
+    />
+    <app-action-card
+      icon="mic"
+      title="Interview prep"
+      description="A personalised sheet: likely questions, STAR stories and a checklist."
+      link="/dashboard/tools/interview-prep"
+    />
+    <app-action-card
+      icon="target"
+      title="Language level test"
+      badge="Free"
+      description="20-minute CEFR test in 6 languages, with a full answer review."
+      link="/languages"
+      fragment="placement"
+    />
+    <app-action-card
+      icon="message"
+      title="WOLLYO assistant"
+      description="Ask about opportunities, deadlines, languages and applications."
+      (pressed)="openAssistant()"
+    />
+  </div>
+</section>
+
+<!-- Next event -->
+@if (events.next(); as n) {
+  <section class="mt-6 rounded-3xl bg-white/[0.025] p-4 sm:p-5" aria-labelledby="event-heading">
+    <div class="flex items-center justify-between px-1">
+      <h2 id="event-heading" class="font-sans text-base font-semibold">
+        {{ n.registered ? 'Your next event' : 'Next live event' }}
+      </h2>
+      <a routerLink="/events" class="text-sm font-semibold text-aurora-300 hover:underline"
+        >All events</a
+      >
+    </div>
+    <a routerLink="/events" class="surface-interactive mt-4 flex items-center gap-4 p-4">
+      <span
+        class="grid size-14 shrink-0 place-items-center rounded-2xl border-[3px] border-double border-white/25 text-center leading-none"
+        aria-hidden="true"
+      >
+        <span>
+          <span class="block font-display text-lg font-semibold text-white">{{
+            eventDay(n.event.start).day
+          }}</span>
+          <span class="block text-[10px] tracking-wider text-mist-400 uppercase">{{
+            eventDay(n.event.start).month
+          }}</span>
+        </span>
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate font-semibold text-white">{{ n.event.title }}</span>
+        <span class="mt-0.5 block truncate text-xs text-mist-400"
+          >{{ n.event.host.name }} · {{ n.event.host.role }} · {{ eventTime(n.event.start) }}</span
+        >
+      </span>
+      <app-icon name="calendar" [size]="18" class="text-mist-500" />
+    </a>
+  </section>
+}
+
+<!-- Learning -->
+<section class="mt-6 rounded-3xl bg-white/[0.025] p-4 sm:p-5" aria-labelledby="learning-heading">
+  <h2 id="learning-heading" class="px-1 font-sans text-base font-semibold">Learning</h2>
+  <div class="mt-4 grid gap-3 md:grid-cols-2">
+    <app-action-card
+      icon="book"
+      title="Language courses"
+      description="English, French, German, Spanish, Italian and Arabic, A1 to C2."
+      link="/languages"
+    />
+    <app-action-card
+      icon="award"
+      title="Career resources"
+      description="Guides for CVs, motivation letters and interviews abroad."
+      link="/career-resources"
+    />
+  </div>
+</section>

@@ -1,0 +1,118 @@
+import type { SkillSet } from '../../../../shared/models';
+import { audio, gap, img, match, mc, pic, speaking } from '../build';
+
+/* French skills practice: listening, reading and speaking sets (A1–A2). */
+export const FR_SKILLS: SkillSet[] = [
+  {
+    id: 'fr-a1-listen-boulangerie',
+    language: 'fr',
+    level: 'A1',
+    skill: 'listening',
+    title: 'À la boulangerie',
+    instructions: 'Listen to short recordings. Choose the picture or complete the notes. You can replay each recording.',
+    minutes: 8,
+    questions: [
+      pic('fr-sk-l1-1', 'listening', 'What does the customer buy?', img('🥖', 'a baguette'), [img('🥐', 'a croissant'), img('🍰', 'a cake'), img('🍞', 'a loaf of sliced bread')], '“Une baguette, s’il vous plaît.”', { media: audio(['Boulangère', 'Bonjour, vous désirez ?'], ['Client', 'Une baguette, s’il vous plaît.']) }),
+      gap('fr-sk-l1-2', 'Prix : ___ euros', [['2,40', '2.40', 'deux euros quarante']], '“Ça fait deux euros quarante.”', { prompt: 'Listen and write the price.', skill: 'listening', media: audio(['Boulangère', 'Une baguette et deux croissants : ça fait deux euros quarante.']) }),
+      pic('fr-sk-l1-3', 'listening', 'What is the weather like today?', img('🌧️', 'rain'), [img('☀️', 'sun'), img('❄️', 'snow'), img('🌬️', 'wind')], '“Il pleut” = it’s raining.', { media: audio(['Client', 'Quel temps ! Il pleut depuis ce matin.']) }),
+      gap('fr-sk-l1-4', 'Nom : Karim ___', [['Mansour']], 'He spells it: M-A-N-S-O-U-R.', { prompt: 'Listen and write the surname.', skill: 'listening', media: audio(['Homme', 'Je m’appelle Karim Mansour. Mansour, ça s’écrit M, A, N, S, O, U, R.']) }),
+      mc('fr-sk-l1-5', 'listening', 'When is the bakery closed?', 'On Monday', ['On Sunday', 'On Saturday', 'Every afternoon'], '“Nous sommes fermés le lundi.”', { media: audio(['Boulangère', 'Attention, nous sommes fermés le lundi.']) }),
+    ],
+  },
+  {
+    id: 'fr-a1-read-message',
+    language: 'fr',
+    level: 'A1',
+    skill: 'reading',
+    title: 'Un message de bienvenue',
+    instructions: 'Read the message and answer the questions.',
+    minutes: 8,
+    image: img('🏫', 'a language school'),
+    text: {
+      title: 'Message',
+      kind: 'text',
+      lines: [
+        { speaker: '', text: 'Bienvenue à l’école de langues Soleil ! Les cours commencent lundi 3 mars à 9 h.' },
+        { speaker: '', text: 'Votre professeure s’appelle Madame Leroy. Vous êtes dans la salle 12, au premier étage.' },
+        { speaker: '', text: 'Apportez un cahier et un stylo. La cafétéria est ouverte de 8 h à 16 h.' },
+        { speaker: '', text: 'Bonne rentrée !' },
+      ],
+    },
+    questions: [
+      mc('fr-sk-r1-1', 'reading', 'When do the classes start?', 'Monday 3 March at 9 a.m.', ['Monday 3 March at 8 a.m.', 'Tuesday at 9 a.m.', '12 March'], '“lundi 3 mars à 9 h”.'),
+      mc('fr-sk-r1-2', 'reading', 'Where is the classroom?', 'Room 12, first floor', ['Room 1, floor 12', 'In the cafeteria', 'On the ground floor'], '“salle 12, au premier étage”.'),
+      pic('fr-sk-r1-3', 'reading', 'What must students bring?', img('📓', 'a notebook and a pen'), [img('💻', 'a laptop'), img('📚', 'textbooks'), img('🎒', 'nothing special')], '“Apportez un cahier et un stylo.”'),
+      mc('fr-sk-r1-4', 'reading', 'True, false or not given: The cafeteria closes at 4 p.m.', 'True', ['False', 'Not given'], '“de 8 h à 16 h”.'),
+      match('fr-sk-r1-5', 'Match the words with their meaning.', [['les cours', 'the classes'], ['la salle', 'the room'], ['un cahier', 'a notebook'], ['ouverte', 'open']], 'Words from the message.'),
+    ],
+  },
+  {
+    id: 'fr-a1-speak-me',
+    language: 'fr',
+    level: 'A1',
+    skill: 'speaking',
+    title: 'Se présenter',
+    instructions: 'Answer each question aloud. Record yourself, listen back and compare with the model answer.',
+    minutes: 6,
+    questions: [
+      speaking('fr-sk-s1-1', 'Comment tu t’appelles et où est-ce que tu habites ?', 'Je m’appelle Sami et j’habite à Tunis, en Tunisie.', ['à + ville, en / au + pays']),
+      speaking('fr-sk-s1-2', 'Qu’est-ce que tu aimes faire le week-end ?', 'Le week-end, j’aime faire du sport et voir mes amis.', ['aimer + infinitif']),
+      speaking('fr-sk-s1-3', 'Décris l’image.', 'Sur l’image, il y a une famille. Ils mangent ensemble à la maison.', ['Commence par “Sur l’image, il y a …”'], { media: { image: img('👨‍👩‍👧🍽️', 'a family eating together at home') } }),
+    ],
+  },
+  {
+    id: 'fr-a2-listen-gare',
+    language: 'fr',
+    level: 'A2',
+    skill: 'listening',
+    title: 'À la gare',
+    instructions: 'Listen to announcements and a conversation. Answer the questions.',
+    minutes: 10,
+    questions: [
+      gap('fr-sk-l2-1', 'Le TGV pour Lyon part de la voie ___.', [['B']], '“voie B” replaces voie D.', { prompt: 'Complete the note.', skill: 'listening', media: audio(['Annonce', 'Attention : le TGV à destination de Lyon partira voie B, et non voie D.']) }),
+      mc('fr-sk-l2-2', 'listening', 'Why is the train late?', 'A technical problem', ['The weather', 'A strike', 'Too many passengers'], '“en raison d’un problème technique”.', { media: audio(['Annonce', 'Le train pour Nantes aura un retard de quinze minutes en raison d’un problème technique.']) }),
+      pic('fr-sk-l2-3', 'listening', 'How will the man go to the museum?', img('🚇', 'by metro'), [img('🚕', 'by taxi'), img('🚶', 'on foot'), img('🚌', 'by bus')], 'It’s too far on foot, so he takes the metro.', { media: audio(['Homme', 'Le musée, c’est loin à pied ?'], ['Femme', 'Oui, assez. Prenez plutôt le métro, ligne 4.'], ['Homme', 'D’accord, je prends le métro.']) }),
+      gap('fr-sk-l2-4', 'Arrivée à Marseille : ___ h ___', [['16'], ['20']], '“seize heures vingt”.', { prompt: 'Write the arrival time in figures.', skill: 'listening', media: audio(['Guichetier', 'Vous arrivez à Marseille à seize heures vingt.']) }),
+      mc('fr-sk-l2-5', 'listening', 'What ticket does the woman buy?', 'A return ticket, second class', ['A single ticket, first class', 'A return ticket, first class', 'A monthly pass'], '“aller-retour en seconde classe”.', { media: audio(['Femme', 'Un aller-retour pour Bordeaux en seconde classe, s’il vous plaît.']) }),
+    ],
+  },
+  {
+    id: 'fr-a2-read-annonce',
+    language: 'fr',
+    level: 'A2',
+    skill: 'reading',
+    title: 'Une offre de job d’été',
+    instructions: 'Read the job advert. Complete the summary and answer the questions.',
+    minutes: 10,
+    text: {
+      title: 'Annonce',
+      kind: 'text',
+      lines: [
+        { speaker: '', text: 'Camping Les Pins (Bretagne) recherche des animateurs pour juillet et août.' },
+        { speaker: '', text: 'Vous parlez français et anglais, vous aimez le sport et les enfants. Une expérience n’est pas obligatoire.' },
+        { speaker: '', text: 'Horaires : 35 heures par semaine, deux jours de repos. Logement gratuit sur place.' },
+        { speaker: '', text: 'Envoyez votre CV et une courte lettre avant le 15 mai.' },
+      ],
+    },
+    questions: [
+      gap('fr-sk-r2-1', 'Le camping cherche des ___ pour l’été. Il faut parler français et ___. Le travail est de ___ heures par semaine.', [['animateurs'], ['anglais'], ['35', 'trente-cinq']], 'All three are in the advert.', { prompt: 'Complete the summary with words from the advert.', skill: 'reading' }),
+      mc('fr-sk-r2-2', 'reading', 'True, false or not given: You need previous experience.', 'False', ['True', 'Not given'], '“Une expérience n’est pas obligatoire.”'),
+      mc('fr-sk-r2-3', 'reading', 'True, false or not given: Accommodation is free.', 'True', ['False', 'Not given'], '“Logement gratuit sur place.”'),
+      mc('fr-sk-r2-4', 'reading', 'True, false or not given: The salary is €1,500 a month.', 'Not given', ['True', 'False'], 'The salary isn’t mentioned.'),
+      mc('fr-sk-r2-5', 'reading', 'What is the deadline?', '15 May', ['15 July', 'The end of August', 'There is none'], '“avant le 15 mai”.'),
+    ],
+  },
+  {
+    id: 'fr-a2-speak-souvenir',
+    language: 'fr',
+    level: 'A2',
+    skill: 'speaking',
+    title: 'Raconter un souvenir',
+    instructions: 'You have 30 seconds to prepare and about 1 minute to speak. Record, listen back, then compare.',
+    minutes: 8,
+    questions: [
+      speaking('fr-sk-s2-1', 'Raconte tes dernières vacances. Où es-tu allé(e) et qu’est-ce que tu as fait ?', 'L’été dernier, je suis allé à Djerba avec ma famille. Nous avons nagé et nous avons visité le marché.', ['passé composé avec avoir / être', 'Mots de temps : d’abord, ensuite, enfin']),
+      speaking('fr-sk-s2-2', 'Décris l’image et dis ce que tu préfères : la ville ou la campagne ?', 'Sur l’image, on voit une ville avec de grands immeubles. Moi, je préfère la campagne parce que c’est calme.', ['Décris puis donne ton avis avec “parce que”'], { media: { image: img('🏙️', 'a city with tall buildings') } }),
+    ],
+  },
+];
